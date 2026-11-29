@@ -7,7 +7,7 @@ GitHub 主页链接：https://github.com/yihan110
 仓库分析对象：https://github.com/neolaf2/neoskills
 分析方式：11-07 以 git clone --depth 1 直连拉取上游仓库（exit 0），本地阅读结构与模块职责；
 本地另建分支 ruanyihan/readme-note 并完成一次真实 commit（5294a81）；
-Fork 与 Pull Request 未做——这两步需在浏览器登录本人账号点击，属账号操作，未由他人代劳。
+Fork 已完成（github.com/yihan110/neoskills），并向上游开启 Pull Request #1（Open，待上游合并）。
 
 填写日期：2026-11-03
 

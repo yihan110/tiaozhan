@@ -24,8 +24,7 @@
 
 - **已完成并留档**：`git clone --depth 1 https://github.com/neolaf2/neoskills.git` 成功（exit 0），
   本地 `ls-files` 得到 130+ 条真实路径；另建分支 `ruanyihan/readme-note` 并完成真实 commit `5294a81`。
-- **未做且已标注**：Fork 与 Pull Request（需浏览器登录本人账号点击）；6 张账号/仓库页面截图待本人补拍。
-  这两项在包内均写为"未做"，没有用文字或图片冒充已完成。
+- **账号操作已完成并留档**：Fork 到 `yihan110/neoskills`，并向上游开启 PR #1（Open，待上游合并），5 张截图已实拍入包；仅剩账号主页、个人仓库 README 两张可选截图未拍，没有用文字或图片冒充已完成。
 - 未编造任何目录、技能、提交记录或截图；v1 时期的直连失败记录也原样保留在 AAR 第四节。
 - 所有来源 URL 均可由评审自行打开复核（jsDelivr 镜像与 github.com/neolaf2/neoskills 内容同源）。
 

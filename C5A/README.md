@@ -31,14 +31,13 @@
 > 全部 15 条命令的 `exit code` 均为 `0`，输出中 `fatal|error:|failed` **零命中**。
 > 逐条原始记录见《阮依涵_C5A_终端操作实证.md》（7664B / 130 行），可对照复跑。
 
-## 三、包内明确标注「未做」的两件事
+## 三、账号操作完成情况（附截图证据）
 
-按「不伪造、不代劳账号操作」的原则，以下两项在包内一律标注为未做，不冒充实证：
+按「不伪造、不代劳账号操作」的原则，账号类动作均由本人在浏览器登录 `yihan110` 后完成，截图逐张核验：
 
-1. **Fork 到本人账号 + 向上游提 Pull Request**：需在浏览器登录 `yihan110` 后点击完成，
-   属账号会话操作。包内说明了为什么必须先 fork 才能 push（对他人仓库只有读权限），
-   以及本机停在 `5294a81` 而不是硬推上游的原因。
-2. **账号/仓库页面截图**：已实拍 5 张（neoskills 仓库页、git 提交历史、fork 页、PR 页、分支对比），均在本人浏览器与 PowerShell 里真实操作取景。
+1. **Fork 到本人账号**：已完成。`github.com/yihan110/neoskills`，顶部 `forked from neolaf2/neoskills`，含 Sync fork / Contribute，见 `03_fork成功.png`。
+2. **向上游提 Pull Request**：已开启 PR #1（`github.com/yihan110/neoskills/pull/1`），标题 `Add Learning Note section for C5A challenge`，状态 **Open**，1 个 commit 来自 `ruanyihan/readme-note`；**尚未被上游合并**，见 `06_PR页面.png`、`06_分支与PR对比.png`。
+3. **账号/仓库页面截图**：已实拍 5 张（neoskills 仓库页、git 提交历史、fork 页、PR 页、分支对比），均在本人浏览器与 PowerShell 里真实操作取景。
    `screenshots\截图说明.md` 目录内已放入 5 张真实截图，取景对象与判定标准见该说明；仅『账号主页』『个人仓库 README』两张可选图未拍，不影响必答四问。
 
 ## 四、关于 11-03 到 11-07 的差异（失败与重跑都保留）
@@ -52,12 +51,11 @@ v1 期间本机直连 GitHub 超时，`git clone` 三次未成功（`raw.githubu
 | 维度 | 权重 | 自评区间 | 依据 |
 |---|---|---|---|
 | `fundamentals` 基础概念 | 25 | 22–24 | 四问全答，且 fork/PR 与权限模型的关系讲清了「为什么」而非只背步骤 |
-| `technicalExecution` 技术执行 | 20 | 17–19 | 15 条命令 exit 0、clone 成功、真实 commit `5294a81`；扣分项是 fork/PR 未做 |
+| `technicalExecution` 技术执行 | 20 | 17–19 | 15 条命令 exit 0、clone 成功、真实 commit `5294a81`；fork 已完成、PR #1 已开启（Open，待上游合并） |
 | `artifactCompleteness` 产物完整性 | 15 | 11–13 | 分析/AI日志/AAR/拿来说明四件齐全；5 张截图已实拍入包，逐张可核验 |
 | `aiUsage` AI 使用质量 | 20 | 17–19 | 9 轮记录含 prompt、产出、排错与「哪一轮 AI 错了、我怎么发现的」 |
 | `reflectionQuality` 复盘质量 | 20 | 17–19 | AAR 含失败归因（把「网络不行」拆到具体域名与超时值）、改进动作与复盘后的新做法 |
 
-## 六、本人补全两项后的预期
+## 六、当前状态与剩余可选项
 
-fork/PR 与 5 张截图均已落地，`technicalExecution` 与 `artifactCompleteness` 的扣分点消失，
-其余三项无需改动即可维持——即**只需补两个动作，不必重写任何分析文档**。
+fork、PR 与 5 张截图均已落地；PR #1 目前为 Open 状态，等待上游仓库评审合并。剩余仅两张可选截图（账号主页、个人仓库 README），不影响必答四问，无需重写任何分析文档。

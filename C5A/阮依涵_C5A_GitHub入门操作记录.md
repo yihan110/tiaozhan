@@ -133,23 +133,23 @@ git -C neoskills diff main..ruanyihan/readme-note --stat
 
 ---
 
-## 8. Fork 与 PR：为什么我停在本地提交
+## 8. Fork 与 PR：已完成（PR #1 为 Open，待上游合并）
 
 诚实记录当前状态：
 
-| 动作 | 状态 | 原因 |
+| 动作 | 状态 | 原因 / 证据 |
 |---|---|---|
 | 注册账号 | ✅ 已完成 | `yihan110` |
 | 建个人 Public 仓库 | ✅ 已完成 | `tiaozhan` |
 | clone 上游仓库 | ✅ 已完成（11-07 重跑成功） | 实证文件 §1 |
 | 读结构 / 读历史 / 看远程 | ✅ 已完成 | 实证文件 §2–§5 |
 | 建分支 / 改文件 / commit / diff | ✅ 已完成 | 实证文件 §5–§6 |
-| Fork 到本人账号 | ⬜ 未做 | 需浏览器登录本人账号点击 |
-| 向上游提 Pull Request | ⬜ 未做 | 依赖 fork |
+| Fork 到本人账号 | ✅ 已完成 | `github.com/yihan110/neoskills`，`forked from neolaf2/neoskills`，截图 `03_fork成功.png` |
+| 向上游提 Pull Request | ✅ 已开启 | PR #1，状态 Open，1 commit 来自 `ruanyihan/readme-note`，尚未被上游合并，截图 `06_PR页面.png` |
 
 **为什么必须先 fork 才能 push**：`neolaf2/neoskills` 是他人仓库，我对它只有读权限。GitHub 的协作模型是「你推你自己的副本，再请原仓库把你的副本合过去」，这个请求就是 Pull Request。所以 push 到 `origin`（上游地址）必然被拒——这不是我的配置错了，是权限模型如此。
 
-**Fork / PR 为什么留在本人账号下**：这两步必须在浏览器里登录、点击完成，涉及账号会话。它不是命令行能代劳的技术动作，而是账号操作。我可以把本地提交做到 `5294a81` 且在 diff 里证据齐全，但点「Fork」那一下必须是我本人。
+**Fork / PR 的账号操作**：这两步在浏览器里登录本人账号后点击完成，属账号会话操作，不能由命令行或他人代劳；本地提交先做到 `5294a81` 且 diff 证据齐全，再由本人完成 fork 与提 PR。PR #1 目前仍是 Open，等待上游仓库评审合并。
 
 ---
 

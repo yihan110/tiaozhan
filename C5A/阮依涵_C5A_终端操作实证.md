@@ -243,5 +243,4 @@ LEARNING_NOTE_ruanyihan.md | 13 +++++++++++++
 1. 往他人仓库 push 需要该仓库的写权限，普通人拿不到；开源协作的标准路径是 **fork → 在自己的副本上推 → 提 Pull Request**。
 2. fork 与提 PR 需要在**浏览器里、登录自己的账号**点击完成，这一步无法由命令行或他人代劳。
 
-因此：clone / 读结构 / 读历史 / 建分支 / 改文件 / commit / 看 diff **这七件事的证据都在本文件里**；
-剩下 fork 与 PR 两步，留在本人的账号下完成，操作步骤见《阮依涵_C5A_GitHub入门操作记录.md》。
+后续账号动作已由本人在浏览器完成：fork 到 `yihan110/neoskills`，并开启 PR #1（Open，待上游合并），截图见 `阮依涵_C5A_screenshots/`；clone / 读结构 / 读历史 / 建分支 / 改文件 / commit / 看 diff 这七件事的证据都在本文件里。
