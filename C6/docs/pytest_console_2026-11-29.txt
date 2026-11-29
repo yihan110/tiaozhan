@@ -1,0 +1,17 @@
+============================= test session starts =============================
+platform win32 -- Python 3.13.18, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\lucky\Desktop\Desktop\挑战\C6\app\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\lucky\Desktop\Desktop\挑战\C6\app
+collecting ... collected 9 items
+
+tests/test_ai_service.py::test_empty_text_returns_error PASSED           [ 11%]
+tests/test_ai_service.py::test_too_long_returns_error PASSED             [ 22%]
+tests/test_ai_service.py::test_mock_result_has_full_contract PASSED      [ 33%]
+tests/test_ai_service.py::test_summary_mode_sections_differ PASSED       [ 44%]
+tests/test_ai_service.py::test_short_resume_triggers_length_suggestion PASSED [ 55%]
+tests/test_ai_service.py::test_resume_without_numbers_gets_data_suggestion PASSED [ 66%]
+tests/test_ai_service.py::test_sentence_splitting_counts PASSED          [ 77%]
+tests/test_ai_service.py::test_keywords_drop_english_stopwords PASSED    [ 88%]
+tests/test_ai_service.py::test_scores_are_within_bounds PASSED           [100%]
+
+============================== 9 passed in 0.56s ==============================

@@ -8,14 +8,14 @@
 
 ## 2. 安装本地推理后端（当前阻塞点）
 
-当前解释器未装 `llama-cpp-python`，直接运行会落到规则后端。按后端类型二选一：
+当前解释器未装 `llama-cpp-python`，直接运行会落到规则后端。2026-11-29 本机复测：Python 3.13.18 与 3.10.11 各建隔离 venv，华为镜像与官方 PyPI 均未提供 Windows 预编译 wheel；源码编译需本机有 CMake 与 MSVC `cl` 工具链，当前机器两者都缺。按后端类型二选一：
 
 **方案 A：llama.cpp Python 绑定（代码默认后端）**
 ```bash
 # 建议先建虚拟环境
 python -m venv .venv
 .venv\Scripts\activate
-# Windows 纯 CPU 轮子；若源码编译需本机有 C 工具链
+# Windows 纯 CPU 轮子（abetlen 托管索引）；若走源码编译，需先装好 Visual Studio Build Tools + CMake
 pip install llama-cpp-python --extra-index-url https://abetlen.github.io/llama-cpp-python/whl/cpu
 ```
 

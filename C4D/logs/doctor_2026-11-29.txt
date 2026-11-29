@@ -1,0 +1,9 @@
+[backend] llama_cpp unavailable: ModuleNotFoundError: No module named 'llama_cpp'
+[backend] falling back to rule_based
+{
+  "gguf_found": "C:\\Users\\lucky\\Desktop\\Desktop\\挑战\\C4D\\runtime\\models\\qwen2.5-0.5b-instruct-q4_k_m.gguf",
+  "backend_error": "ModuleNotFoundError: No module named 'llama_cpp'",
+  "selected": "rule_based"
+}
+memory stats: {"L1_raw_turns": 32, "L2_episodes": 16, "L3_skill_usage": 6, "L4_identity_keys": ["name", "preferences", "role", "updated_at"]}
+

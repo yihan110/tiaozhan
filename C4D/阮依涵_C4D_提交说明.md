@@ -31,7 +31,9 @@
 
 - 挑战要求运行 **Gemma 4 家族**模型；本机成功跑通时使用的是同量级开源模型 **qwen2.5-0.5b-instruct-q4_k_m.gguf（Q4_K_M 量化，纯 CPU 推理）**，**未使用 Gemma 4**，这是与题目要求的明确偏差。
 - 后端做成可插拔：`llama_cpp`（llama.cpp Python 绑定，纯 CPU）→ 不可用时退化为 `rule_based`（关键词规则路由），程序不崩、日志记录退化原因。
-- **当前阻塞**：当前 Python 3.13 解释器未安装 `llama-cpp-python` 绑定，直接运行会落到规则后端；要复现本地推理需先按《阮依涵_C4D_教学说明.md》装依赖。
+- **当前阻塞**：2026-11-29 在本机复测：GGUF 权重在位（468.6MB），但未装 `llama-cpp-python` 绑定，`doctor` 探测退化为 `rule_based`（日志见 `logs/doctor_2026-11-29.txt`）。
+  - 尝试记录：Python 3.13.18 与 3.10.11 各建隔离 venv，华为镜像与官方 PyPI 均未提供 Windows 预编译 wheel；该包官方不在 PyPI 发布 Windows 轮子，需源码编译，而本机无 `cmake` 与 MSVC `cl` 工具链，源码编译不可行。
+  - 解除路径：在装有 Visual Studio Build Tools / CMake 的环境，或改用 Ollama / LM Studio 后端（代码后端接口已预留 `complete(prompt)`），再复跑本地推理并补运行截图。
 
 ## 四、对照题目交付物的缺口
 

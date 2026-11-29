@@ -19,7 +19,7 @@
 - 没做题目核心 Level 2 产物：交互式地图 HTML；
 - 没拍能自证"本地跑起来"的运行截图（模型名 + 设备 + 速度）；
 - 用的是 qwen2.5-0.5b，不是题目指定的 Gemma 4 家族；
-- 当前 Python 3.13 环境未装 `llama-cpp-python`，本地推理现在只能退化到规则后端；
+- 当前 Python 3.13 / 3.10 环境未装 `llama-cpp-python`，本地推理现在只能退化到规则后端（2026-11-29 复测：两版本 venv 均无 Windows 预编译 wheel，本机又无 cmake/MSVC 工具链，源码编译不可行）；
 - 0.5B 模型输出质量弱：JSON 拼接、尾随逗号、重复退化（日志里可查），靠规则兜底和清洗层兜底。
 
 ## 三、差距根因
@@ -38,7 +38,7 @@
 
 | # | 欠账 | 阻塞原因 | 解除条件 |
 |---|------|----------|----------|
-| 1 | 安装 `llama-cpp-python`（或改用 Ollama/LM Studio 后端），在当前环境复现本地推理 | 3.13 轮子/编译未解决 | 装好后 `doctor` 显示 `selected=llama_cpp` |
+| 1 | 安装 `llama-cpp-python`（或改用 Ollama/LM Studio 后端），在当前环境复现本地推理 | 2026-11-29 复测：PyPI/华为镜像均无 Windows 轮子；源码编译需 cmake + MSVC cl，本机均缺 | 装好后 `doctor` 显示 `selected=llama_cpp`；或切 Ollama/LM Studio 后端 |
 | 2 | 交互式地图 HTML（西亚斯周边 ≥5 标记点，本地模型生成坐标数据） | 依赖稳定结构化输出 + 地图渲染 | 产出 `map.html` 并在浏览器打开 |
 | 3 | 运行截图：模型名/版本、后端工具、设备信息、推理速度 tok/s | 依赖第 1 项跑通 | 截图入 `output_screenshots/` |
 | 4 | 换成题目指定的 Gemma 4 家族模型并记录对比 | 需下载适配本机内存的变体 | 标注型号、量化、设备、速度 |
