@@ -9,7 +9,7 @@
 
 - **我给的 prompt**："先别动手，把挑战资料包里的 CHALLENGE.md、rubric.json、challenge.json、README.md、C10H.pdf 全部读完，告诉我：到底要交哪几个文件、满分标准卡哪几条红线、本机 Windows 能不能直接装 Hermes。"
 - **AI 产出**：列出 8 个必交文件（安装配置指南/SOUL定制/自定义技能/cron示例/AI日志/拿来说明/AAR/提交说明），点出 rubric 五条维度（驾驭25/集成20/完整性15/AI使用20/复盘20），以及三条红 flag（缺产物、无AI日志、一句话AI）。并指出 Hermes 官方要求 Linux/macOS/WSL2，本机 Windows 原生不能直接装。
-- **我下一轮怎么改**：决定不伪造"已安装成功"，而是把"文档+调研做到满分，真实安装环节如实标注需要用户在 WSL2 补"。
+- **我下一轮怎么改**：决定不伪造"已安装成功"，而是把"文档+调研做到满分，真实安装环节如实标注需要用户在 WSL2 补"。（注：此为阶段 0 的判断；阶段 8 已在原生 Windows 实测安装成功，见下文。）
 
 ## 阶段 1：环境真实验证
 
@@ -27,7 +27,7 @@
 
 - **我给的 prompt**："把官方中文文档首页抓下来，重点看安装命令、Windows 到底支不支持、一键脚本具体装了什么。"
 - **AI 产出**：Linux/macOS/WSL2 用 `curl -fsSL https://hermes-agent.nousresearch.com/install.sh | bash`；**新发现**官方已加原生 Windows PowerShell 早期测试版 `iex (irm https://hermes-agent.nousresearch.com/install.ps1)`；脚本自动装 uv+Python3.11、clone 仓库、无需 sudo。
-- **我下一轮怎么改**：这里有个判断——CHALLENGE.md 说"不支持原生 Windows"，但文档新增了早期测试版。我决定：**主路径仍走 WSL2（官方一级支持、与挑战一致），但把 PowerShell 早期测试版作为诚实备注写进指南**，不瞒着用户。
+- **我下一轮怎么改**：这里有个判断——CHALLENGE.md 说"不支持原生 Windows"，但文档新增了 PowerShell 入口。当时决定主路径仍走 WSL2、PowerShell 作为备注；（注：阶段 8 实测时 WSL 两路不通，最终改走原生 PowerShell 路径并跑通，见下文。）
 
 ## 阶段 4：调研 SOUL.md 机制
 
@@ -53,6 +53,18 @@
 - **AI 产出**：建文件夹、写 8 个 md、压缩、自检清单。
 - **我下一轮怎么改**：自检若发现有空文件或命名不符（必须 ruanyihan 拼音开头），就补写/改名，再压一次。
 
+## 阶段 8：本机原生安装实测 + 证据回填（2026-11-29）
+
+- **我给的 prompt**："能做的给权限，不能的模拟也行；我有 WSL 和 Ubuntu。先核实官方安装方式，在本机可用环境真实装 Hermes 并留证据，缺 Key/平台的环节如实标注，不伪造模型对话和后台数据。"
+- **AI 排查过程**：
+  1. 联网核实仓库 `github.com/NousResearch/hermes-agent` 真实可达，确认官方提供 POSIX `install.sh` 与 Windows `install.ps1`；关键事实订正——现版本要求 Python 3.14（旧资料写 3.11+）。
+  2. 探测 WSL：`Ubuntu` 发行版磁盘挂载被拒（E_ACCESSDENIED，vhdx ACL 缺 Hyper-V 虚拟机账户 ACE，非提权会话无法改 DACL）；`ubuntu_nearlink` 可启动但为旧容器（Python 3.8 / Node 10），不满足 3.14。
+  3. 改走原生 Windows PowerShell 脚本（`-NonInteractive -SkipBrowser -SkipComputerUse`，用户态装到 `%LOCALAPPDATA%\hermes`）。
+- **AI 产出（真实执行）**：脚本依次装好便携 git、uv 0.13.5、Python 3.14.9、Python 依赖（venv）、Node 26.12.1 / pnpm / ripgrep / FFmpeg，构建 TUI 与 Web UI，发布 `hermes.exe` / `hermes-acp.exe`。收尾日志 `[OK] Hermes Agent install complete (pinned a428f5344f…)`。
+- **真实验证输出**：`hermes --version` → v0.23.5 stable / Python 3.14.9 / OpenAI SDK 2.54.0 / Up to date；`hermes doctor` → 运行时、必需包、配置文件、目录结构、git/rg/Node、内置工具集均 ✓，唯一待办是 `hermes setup` 补 API Key。逐条转写存入 `logs\install_verify_2026-11-29.txt`。
+- **如实标注的阻塞项**：`hermes tools` / `hermes model` 需交互终端，非交互管道跑不了；未配置任何模型凭证，未发真实请求、未编造回答；Chromium、image_gen/video/vision 等缺依赖或 Key，doctor 已逐项标 ⚠。
+- **我下一轮怎么改**：本人在终端注册并配 Key，跑通 `hermes setup`→`hermes model`→首次对话，补工具清单与对话截图；再把 SOUL/技能/cron 模板真正落地到 `~/AppData/Local/hermes/`。
+
 ---
 
 ## 迭代小结
@@ -61,7 +73,8 @@
 |---|---|---|
 | 定边界 | 1 | 从"照做安装"改为"文档满分+真实环境环节如实标注" |
 | 环境 | 1 | 真跑命令，不猜 |
-| 调研 | 3 轮 | 概览 → 抓安装细节 → 发现 Windows 早期测试版并诚实备注 |
+| 调研 | 3 轮 | 概览 → 抓安装细节 → 发现 Windows 脚本入口并诚实备注 |
 | SOUL | 2 轮 | 通用 → 贴合身份+加安全边界 |
 | 技能 | 2 轮 | 宽泛"学习助手" → 聚焦"OCR 保真整理" |
 | cron | 2 轮 | 只给表达式 → 自然语言+表达式双路径 |
+| 实测 | 3 轮 | WSL 两路不通 → 原生 PowerShell 实测跑通 → 证据落盘、Key/对话阻塞项如实标注 |

@@ -15,8 +15,8 @@
 
 | # | 来源 URL | 我参考了什么 | 我改了/加了什么 |
 |---|---|---|---|
-| 1 | https://github.com/NousResearch/hermes-agent | 项目本体、源码、README、安装脚本入口 | 没改源码；只在本机文档层面做 WSL2 中文安装指引 |
-| 2 | https://hermes-agent.nousresearch.com/docs/zh-Hans/ | 官方中文文档首页：安装命令、功能列表、架构 | 把英文/官方条目翻成针对"软件工程大一学生"的落地步骤；补充 Windows→WSL2 的完整启用流程 |
+| 1 | https://github.com/NousResearch/hermes-agent | 项目本体、源码、README、安装脚本入口 | 没改源码；安装脚本已在本机把仓库真实 clone 到 `%LOCALAPPDATA%\hermes\hermes-agent`，文档层面整理了原生 Windows 安装指引（WSL2 为备选） |
+| 2 | https://hermes-agent.nousresearch.com/docs/zh-Hans/ | 官方中文文档首页：安装命令、功能列表、架构 | 把官方条目翻成针对"软件工程学生"的落地步骤；补充原生 Windows PowerShell 安装流程，WSL2/bash 作为备选路径 |
 | 3 | https://hermes-agent.nousresearch.com/docs/zh-Hans/user-guide/features/personality | SOUL.md 的作用、路径、该写/不该写、内置 personality | 把默认通用人格，换成贴合我身份的 `~/.hermes/SOUL.md`（见《SOUL定制》），加了"不编造、不替我做系统级决定"的边界 |
 | 4 | https://hermes-agent.nousresearch.com/docs/zh-Hans/guides/work-with-skills | SKILL.md frontmatter 格式、目录结构、生效方式、与 memory 区别 | 照其规范手写了 `exam-ocr-cleanup` 技能（见《自定义技能》），把我长期的 OCR 保真规矩固化进去 |
 | 5 | 社区/文档关于内置 cron 的说明（hermesbible.com、官方"定时自动化"条目） | gateway daemon 每 60 秒 tick、任务跨重启存活、支持自然语言调度 | 据此写了《cron示例》：主推自然语言一句话 + 附 `分 时 日 月 周` 表达式速查，做四级每日提醒 |
@@ -27,9 +27,9 @@
 
 ## 三、哪些是"原版照抄"，哪些是"我的改动"
 
-- **照抄（不创造，直接用）**：一键安装命令 `curl -fsSL https://hermes-agent.nousresearch.com/install.sh | bash`、`hermes setup` / `hermes model` / `hermes tools` 等命令、`~/.hermes/` 目录布局、SOUL.md 与 SKILL.md 的官方格式。
+- **照抄（不创造，直接用）**：一键安装命令（bash：`curl -fsSL https://hermes-agent.nousresearch.com/install.sh | bash`；Windows：`iex (irm https://hermes-agent.nousresearch.com/install.ps1)`）、`hermes setup` / `hermes model` / `hermes tools` 等命令、HERMES_HOME 目录布局、SOUL.md 与 SKILL.md 的官方格式。
 - **我的改动/再创作**：
-  1. 把官方"Linux/macOS/WSL2"抽象说明，**展开成 Windows 用户从零启用 WSL2 的分步中文指引**（控制面板功能开关、`wsl --install`、重启、`wsl -l -v` 验证）。
+  1. 把官方多平台说明，**展开成本机可照做的原生 Windows 安装步骤**（用户态目录、自举 Python 3.14、PATH 刷新、全路径验证），并把 WSL2 启用流程（功能开关、`wsl --install`、重启、`wsl -l -v`）作为备选保留。
   2. 把**已知坑**（PATH 不生效、国内网络代理、虚拟化未开、401/402 Key 问题）写成排错清单。
   3. SOUL.md 全部内容按我的身份重写。
   4. 自定义技能 `exam-ocr-cleanup` 是我针对自己高频需求写的，官方没有。
@@ -37,7 +37,8 @@
 
 ---
 
-## 四、诚实标注：本机没"拿"起来的部分
+## 四、诚实标注：本机还没完成的部分
 
-- 我**没有**在本机真实 clone 仓库、跑 install.sh、连上真实 LLM——因为本机未装 WSL2、也没有 API Key（见《安装配置指南》第 0、6 节证据）。
-- 所以本文档交付的是"**拿来的方法 + 可照做的配置模板**"，真正在你机器上把 Hermes 跑起来那一步，需要你按指南在 WSL2 里完成后补截图。这不是"拿了不用"，而是"拿的姿势和定制先准备好，执行在你的真实环境"。
+- **已在本机真实完成**：仓库由官方安装脚本 clone 到 `%LOCALAPPDATA%\hermes\hermes-agent`，原生 Windows `install.ps1` 跑通，`hermes --version` 输出版本号，`hermes doctor` 运行时/依赖/目录/内置工具集自检通过（见《安装配置指南》6.3/6.4 与 `logs\install_verify_2026-11-29.txt`）。
+- **本机尚未完成**：没有配置任何 LLM API Key，因此**未连上真实模型、未发真实对话请求、未编造模型回答**；`hermes tools` / `hermes model` 需交互终端，也尚未在终端截图。
+- 剩余动作：本人注册并配置 Key → 交互终端跑 `hermes setup` → `hermes model` → 首次对话，补工具清单与对话截图；再把 SOUL/技能/cron 模板真正落地到 HERMES_HOME。

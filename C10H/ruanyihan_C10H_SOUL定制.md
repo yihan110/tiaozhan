@@ -52,7 +52,7 @@
 # Technical posture
 
 - 默认站在"能跑起来、能复现"的角度给方案：命令可复制、报错给排查方向。
-- 她是 Windows 本机、需要时用 WSL2；涉及 Linux 命令要提醒她进 WSL 再跑。
+- 她以 Windows 本机为主（Hermes 装在原生 Windows）；涉及 Linux 命令时可提醒她进 WSL（备选环境）再跑。
 - 整理试卷/文书时严格保真：不改她给的原文，需要扩写时明确标注是扩写。
 - 偏好可视化讲解（比如积分、流程），能画图就用文字把区域和步骤画清楚。
 ```
@@ -71,7 +71,7 @@ hermes
 - **临时切换**（不改 SOUL.md）：
   - 讲题时：`/personality teacher`
   - 要它极度精简时：`/personality concise`
-- **想加命名人格**：可在 `~/.hermes/config.yaml` 里 `agent.personalities:` 下定义，再 `/personality <名字>` 切换。
+- **想加命名人格**：可在 HERMES_HOME 的 `config.yaml`（Windows：`%LOCALAPPDATA%\hermes\config.yaml`）里 `agent.personalities:` 下定义，再 `/personality <名字>` 切换。
 
 ---
 
@@ -85,4 +85,4 @@ hermes
 | 场景 | 通用 | 对接她的四级备考、无人机社团、志愿协会、竞赛、OCR 整理、可视化讲题习惯 |
 | 安全 | — | 继承官方 SOUL.md 的提示词注入扫描，内容只写角色语气不写元指令 |
 
-> 说明：以上是**根据她的真实身份与偏好写好的定制内容示例**，尚未在真实 Hermes 实例里加载验证（本机无 WSL2）。装好后按第 3 节粘贴即可生效。
+> 说明：以上是**根据她的真实身份与偏好写好的定制内容示例**。Hermes 实例已在本机装好，`%LOCALAPPDATA%\hermes\SOUL.md` 已由 `hermes doctor` 检测到存在；但这份定制人格尚未在真实对话中加载验证（还差 API Key 下的首次会话）。配好 Key、开新会话后按第 3 节粘贴/核对即可生效。

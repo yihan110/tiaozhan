@@ -1,0 +1,210 @@
+================================================================================
+C10H Hermes Agent 本机安装与验证记录（真实执行，非伪造）
+执行人：阮依涵（ruanyihan）
+日期：2026-11-29（Asia/Shanghai）
+环境：Windows 原生（非 WSL），非提权用户 lucky
+安装方式：官方原生 Windows PowerShell 脚本 install.ps1
+          -NonInteractive -SkipBrowser -SkipComputerUse
+安装目录：C:\Users\lucky\AppData\Local\hermes\
+代码目录：C:\Users\lucky\AppData\Local\hermes\hermes-agent
+命令目录：C:\Users\lucky\AppData\Local\hermes\bin
+          （hermes.exe / hermes-acp.exe）
+================================================================================
+
+【一、安装脚本收尾日志（自 hermes_install_win2.log 转写）】
+
+  [OK] prerequisites ok (git)
+  -> Installing the latest stable release (v0.23.5); -Channel main follows every commit
+  -> Cloning https://github.com/NousResearch/hermes-agent.git (main)
+  -> Fetching v0.23.5
+  -> Checking out v0.23.5
+  [OK] Hermes Agent cloned
+  -> downloading uv 0.13.5 (win32-x64)
+  -> Downloading Python 3.14
+  Installed Python 3.14.9 in 1m 39s
+  -> Installing dependencies (hash-verified via uv.lock)
+  ✓ venv
+  [OK] dependencies installed
+  [OK] config prepared in C:\Users\lucky\AppData\Local\hermes
+  -> Building the hermes command and apps
+  ⏳ Preparing Node dependencies
+  ⏳ Building the TUI
+  ⏳ Building the web UI
+  [OK] app products and hermes command ready
+  -> Publishing the hermes command
+  C:\Users\lucky\AppData\Local\hermes\bin\hermes.exe
+  C:\Users\lucky\AppData\Local\hermes\bin\hermes-acp.exe
+  [OK] hermes command installed at C:\Users\lucky\AppData\Local\hermes\bin
+  [OK] Hermes Agent install complete (pinned a428f5344f777ccafe389c79d5b09384abef1437). Run: hermes
+
+  提示：重启终端后 hermes 直接可用；或在当前会话执行
+  $env:Path = [Environment]::GetEnvironmentVariable('Path','User') + ';' + [Environment]::GetEnvironmentVariable('Path','Machine')
+
+--------------------------------------------------------------------------------
+
+【二、hermes --version（真实输出）】
+
+  Hermes Agent v0.23.5 (2026.9.24) · stable · local a428f5344f77
+  Install directory: C:\Users\lucky\AppData\Local\hermes\hermes-agent
+  Install method: git
+  Python: 3.14.9
+  OpenAI SDK: 2.54.0
+  Up to date
+
+--------------------------------------------------------------------------------
+
+【三、hermes doctor（真实输出，自检条目逐条转写）】
+
+◆ Security Advisories
+  ✓ No active security advisories
+
+◆ MCP Server Security
+  ✓ No suspicious MCP stdio commands
+
+◆ Python Environment
+  ✓ Python 3.14.9
+  ✓ SQLite 3.53.1
+    → SQLite source id: 2026-05-05 10:34:17 c88b22011a54b4f6fbd149e9f8e4…
+  ✓ Runtime venv staged
+    (C:\Users\lucky\AppData\Local\hermes\installs\1dfa421c81d9a4d6\environments\2ac6ec5f348040788b41e579930a64a5\venv)
+    (active in this process)
+
+◆ SSL / CA Certificates
+  ✓ TLS platform trust store configured; default SSL context available
+
+◆ Required Packages
+  ✓ OpenAI SDK
+  ✓ Rich (terminal UI)
+  ✓ python-dotenv
+  ✓ ruamel.yaml
+  ✓ HTTPX
+  ✓ Croniter (cron expressions) (optional)
+  ⚠ python-telegram-bot (optional, not installed)
+  ⚠ discord.py (optional, not installed)
+  ✓ Dashboard web surface (imports cleanly)
+
+◆ Configuration Files
+  ✓ ~/AppData/Local/hermes/.env file exists
+  ✓ API key or custom endpoint configured
+  ✓ ~/AppData/Local/hermes/config.yaml exists
+  ✓ Config version up to date (v54)
+  ✓ No deprecated config keys or env vars
+
+◆ xAI Model Retirement (May 15, 2026)
+  ✓ No retired xAI models in config
+
+◆ Session Reset (timers removed Sep 7, 2026)
+  ✓ No idle/daily session_reset policy configured
+
+◆ Auth Providers
+  ⚠ Nous Portal auth (not logged in)
+  ⚠ OpenAI Codex auth (not logged in)
+    → No Codex credentials stored. Run `hermes auth add openai-codex --type oauth`
+    → codex CLI not installed (optional)
+  ⚠ MiniMax OAuth (not logged in)
+  ⚠ xAI OAuth (not logged in)
+
+◆ Directory Structure
+  ✓ ~/AppData/Local/hermes directory exists
+  ✓ ~/AppData/Local/hermes/cron/ exists
+  ✓ ~/AppData/Local/hermes/sessions/ exists
+  ✓ ~/AppData/Local/hermes/logs/ exists
+  ✓ ~/AppData/Local/hermes/skills/ exists
+  ✓ ~/AppData/Local/hermes/memories/ exists
+  ✓ ~/AppData/Local/hermes/cache/scratch/ is the scratch dir
+  ⚠ ~/AppData/Local/hermes/cache/pnpm/ is 3.2 GB and outside every pruner
+  ✓ ~/AppData/Local/hermes/SOUL.md exists (persona configured)
+  ✓ ~/AppData/Local/hermes/memories/ directory exists
+    → MEMORY.md not created yet (will be created when the agent first writes a memory)
+    → USER.md not created yet (will be created when the agent first writes a memory)
+    → state.db not created yet (will be created on first session)
+  ✓ ~/AppData/Local/hermes/cron/ store is writable
+
+◆ External Tools
+  ✓ git (pm store)
+  ✓ ripgrep (rg) (pm store)
+  ⚠ Docker/Podman not found (optional)
+  ✓ Node.js
+  ⚠ Chromium not installed (browser_exec cannot start a local browser)
+    → Chromium is not installed: run `hermes pm install chromium`
+  ✓ Root npm package deps (1 moderate vulnerability)
+  ✓ web workspace deps (1 moderate vulnerability)
+  ✓ ui-tui workspace deps (no known vulnerabilities)
+
+◆ API Connectivity
+  Running 44 connectivity checks in parallel…
+  ⚠ OpenRouter API (not configured)
+  ✓ DeepSeek
+
+◆ Tool Availability
+  ✓ browser
+  ✓ browser-use
+  ✓ catalog
+  ✓ clarify
+  ✓ code_execution
+  ✓ connections
+  ✓ cronjob
+  ✓ delegation
+  ✓ desktop_ui
+  ✓ file
+  ✓ memory
+  ✓ onboarding
+  ✓ project
+  ✓ session_search
+  ✓ skills
+  ✓ terminal
+  ✓ todo
+  ✓ tts
+  ✓ kanban (runtime-gated; loaded only for dispatcher-spawned workers)
+  ✓ web search (parallel)
+  ✓ web extract (parallel)
+  ⚠ a2a (system dependency not met)
+  ⚠ browser-cdp (system dependency not met)
+  ⚠ computer_use (system dependency not met)
+  ⚠ discord (missing DISCORD_BOT_TOKEN)
+  ⚠ discord_admin (missing DISCORD_BOT_TOKEN)
+  ⚠ feishu_doc (system dependency not met)
+  ⚠ feishu_drive (system dependency not met)
+  ⚠ image_gen (image generation unavailable — check provider selection and key/SDK)
+  ⚠ video (system dependency not met)
+  ⚠ video_gen (system dependency not met)
+  ⚠ vision (system dependency not met)
+  ⚠ x_search (missing XAI_API_KEY)
+
+◆ Skills Hub
+  ⚠ Skills Hub directory not initialized (run: hermes skills list)
+  ⚠ No GITHUB_TOKEN (60 req/hr rate limit)
+
+◆ Memory Provider
+  ✓ Built-in memory active (no external provider configured — this is fine)
+
+◆ NeMo Relay Plugins
+  ✓ No Relay plugin files found
+
+────────────────────────────────────────────────────
+  Found 1 issue(s) to address:
+  1. Run 'hermes setup' to configure missing API keys for full tool access
+  Tip: run 'hermes doctor --fix' to auto-fix what's possible.
+
+--------------------------------------------------------------------------------
+
+【四、未能在非交互环境完成、需本人在真实终端补做的环节（如实标注）】
+
+1. `hermes tools` 与 `hermes model`：需要交互式终端，非交互管道/子进程无法运行，
+   报错："requires an interactive terminal. It cannot be run through a pipe or
+   non-interactive subprocess." 需在自己的终端里直接运行查看工具清单与模型选择。
+2. 真实 LLM 对话：当前未配置 OpenRouter / Nous Portal / Codex 等登录凭证，
+   未向任何模型发送真实请求，也未编造模型回答。需本人注册并配置 API Key 后，
+   运行 `hermes setup` → `hermes model` → 进入 `hermes` 交互界面完成首次对话。
+3. Chromium 浏览器工具、image_gen/video/vision 等：缺系统依赖或 Key，
+   doctor 已逐项标 ⚠，按需 `hermes pm install chromium` 或补对应 Key。
+4. 本次安装跳过了 agent-browser 与 cua-driver（-SkipBrowser -SkipComputerUse），
+   对应浏览器/电脑操作能力后续可按需补装。
+
+【五、环境备注】
+- 本机另有 WSL：发行版 `Ubuntu` 磁盘挂载被拒（E_ACCESSDENIED，磁盘 ACL 缺
+  Hyper-V 虚拟机账户 ACE），当前非提权会话无法修复；另一可启动的 `ubuntu_nearlink`
+  为旧版容器（Python 3.8 / Node 10），不满足 Hermes 的 Python 3.14 要求。
+  因此最终走通的是原生 Windows 官方 PowerShell 安装路径。
+- Hermes 现版本要求 Python 3.14（>=3.14,<3.15），由安装脚本经 uv 自举，
+  不依赖系统全局 Python。

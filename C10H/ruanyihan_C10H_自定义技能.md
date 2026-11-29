@@ -110,4 +110,4 @@ hermes skills list | grep exam-ocr-cleanup
 - 把我在长期使用中形成的硬规矩（保真不改字、存疑标注、题型分开）固化进了 SKILL.md 的 Core Rules，下次任何会话加载都遵守，不用每次重复交代。
 - 结构完全遵循官方 SKILL.md 规范（frontmatter + When to Use + Procedure + Pitfalls + Verification），符合 agentskills.io 标准，日后可发到 Skills Hub。
 
-> 说明：本技能文件已按官方格式写好，**尚未在真实 Hermes 实例加载**（本机无 WSL2）。装好后放到 `~/.hermes/skills/study/exam-ocr-cleanup/` 即可，无需注册自动生效。
+> 说明：本技能文件已按官方格式写好，**尚未在真实 Hermes 实例加载验证**（实例已装好，但还差 API Key 下的会话来实际触发技能）。放到 HERMES_HOME 的 `skills/study/exam-ocr-cleanup/` 即可（Windows：`%LOCALAPPDATA%\hermes\skills\study\exam-ocr-cleanup\`；WSL/Linux：`~/.hermes/skills/study/exam-ocr-cleanup/`），无需注册自动生效。
