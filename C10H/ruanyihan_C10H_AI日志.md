@@ -20,7 +20,7 @@
 ## 阶段 2：调研 Hermes 是什么（第一轮 prompt）
 
 - **我给的 prompt**："去网上查 Hermes Agent：官方仓库、官方文档、它到底是什么、支持哪些平台、记忆和技能机制。要真实 URL，不要编。"
-- **AI 产出**：仓库 github.com/NousResearch/hermes-agent；中文文档 hermes-agent.nousresearch.com/docs/zh-Hans；MIT；核心是自我进化 Agent，记忆=SQLite+FTS5，技能兼容 agentskills.io，内置 cron。
+- **AI 产出**：仓库 github.com/NousResearch/hermes-agent；中文文档 hermes-agent.nousresearch.com/https://hermes-agent.nousresearch.com/docs/zh-Hans；MIT；核心是自我进化 Agent，记忆=SQLite+FTS5，技能兼容 agentskills.io，内置 cron。
 - **我下一轮怎么改**：第一轮只拿到概览，不够写"可照做"的指南，于是要求抓具体安装命令和 Windows 说明。
 
 ## 阶段 3：调研安装方式（第二轮，发现关键新事实）

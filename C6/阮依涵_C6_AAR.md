@@ -61,6 +61,13 @@
 - **为什么没做**：时间紧，优先保证"能跑、能截图、文档齐"。
 - **v2 改进**：至少给 `_score_text`、`_extract_keywords`、`analyze` 的错误分支写 3-5 个 pytest 用例。
 
+### 问题 6：demo 自动触发不生效（2026-11-29 复现并修复）
+
+- **现象**：带 `?demo=1` 打开页面，样例文本已填入，但结果区一直空；手动点"开始 AI 分析"才出结果。
+- **根因**：原实现先在 `setTimeout` 里用 `按钮.click()` 触发，再在后面给 `onclick` 赋值；自动点击与 `onclick` 绑定之间存在时序/兼容抖动，`.click()` 没有稳定调到处理函数。
+- **修复**：把分析逻辑抽成命名函数 `runAnalyze()`，先绑定 `onclick = runAnalyze`，demo 定时器里直接调用 `runAnalyze()`，不再依赖按钮 click 时序；同时给 fetch 加 `try/catch`、对 `scores/stats/sections` 做空值兜底，按钮补 `type="button"`。
+- **验证**：本机起 Flask（127.0.0.1:5050），`/?demo=1` 打开后结果区自动出分（综合 77/100），无需手动点击；截图已更新到 `screenshots/05_demo分析结果.png`。
+
 ---
 
 ## 四、如果再做一次（Change）

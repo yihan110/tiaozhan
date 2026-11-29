@@ -113,6 +113,12 @@
 > 原因：老版 `--headless` 参数在新 Edge 上行为变了。
 > 解决：改用 `--headless=new --user-data-dir=临时目录 --virtual-time-budget=5000`，第二次出图。
 
+**问题 4（2026-11-29 复现并修复）：** `?demo=1` 自动触发不出结果，手动点按钮正常。
+> 排查：后端规则引擎直接调用与 HTTP POST 均正常（mock 出分、3 段、统计齐全）；浏览器里手动点击完全正常，只有自动触发空结果。
+> 根因：原实现先在 `setTimeout` 里用 `按钮.click()` 触发，之后才给 `onclick` 赋值，自动点击与事件绑定之间存在时序/兼容抖动。
+> 修复：把分析逻辑抽成命名函数 `runAnalyze()`；先绑定 `onclick = runAnalyze`，demo 定时器直接调用 `runAnalyze()`；fetch 加 `try/catch`，对 scores/stats/sections 做空值兜底；按钮补 `type="button"`。
+> 复验：浏览器打开 `/?demo=1` 自动出分 77/100，无需手动点击；新结果截图覆盖旧空结果图。
+
 ---
 
 ## 阶段 6：文档撰写

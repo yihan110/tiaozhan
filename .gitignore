@@ -1,0 +1,29 @@
+# ---- Python 缓存 ----
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.venv/
+venv/
+
+# ---- 本地大模型权重（体积过大，不纳入版本库；保留下载路径说明即可）----
+*.gguf
+*.bin
+*.safetensors
+C4D/runtime/models/
+
+# ---- 独立仓库（另存于 github.com/yihan110/c2g-parameter-golf，不在本仓库内重复跟踪）----
+/ruanyihan_C2G_parameter_golf/
+
+# ---- 早期打包的截图压缩包（仓库内保留解压后的原始截图）----
+/截图汇总_*.zip
+
+# ---- 前端依赖与构建产物 ----
+node_modules/
+dist/
+build/
+
+# ---- 系统/编辑器杂项 ----
+.DS_Store
+Thumbs.db
+*.log

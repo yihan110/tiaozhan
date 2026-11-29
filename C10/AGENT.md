@@ -42,7 +42,7 @@ Memory Update : 新经验写入 memory/L2_episodes/，连续 3 次类似 → 抽
 - `memory/L2_episodes/` KSTAR 结构化经验
 - `memory/L3_skills/`   Skill 索引（指向 skills/）
 - `memory/L4_identity/` 身份 + 工具清单
-- `skills/`             6 个已上线 Skill
+- `skills/`             7 个已上线 Skill
 - `logs/`               使用日志（含 ΔR）
 - `docs/architecture.md` 五层架构文档
 - `inbox/`              未整理的原始输入

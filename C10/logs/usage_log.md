@@ -21,5 +21,5 @@
 
 ## 汇总
 - 总调用次数：14 次
-- 涉及 Skill：6 个（notice-hardener / resume-expander / debug-workflow / research-scanner / weekly-planning / aar-generator / math-visual-tutor）
+- 涉及 Skill：7 个（notice-hardener / resume-expander / debug-workflow / research-scanner / weekly-planning / aar-generator / math-visual-tutor）
 - 平均 ΔR：小幅偏差为主，说明 Skill 已经稳定；2 次中等偏差（ICT ACL、二重积分用时）触发了 Skill 迭代。

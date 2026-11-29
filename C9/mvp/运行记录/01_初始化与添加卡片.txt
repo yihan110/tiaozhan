@@ -1,6 +1,6 @@
 # Step 1 初始化数据库并添加 5 张卡片
-# 本机真实运行时间：2026-11-01 07:04:25
-# 解释器：C:\Users\asus\AppData\Local\Doubao\User Data\sandbox_runtime\bases\772984f6fd3a8ae0ae7d2422cd7c2bfa\python\python.exe
+# 本机真实运行时间：2026-11-07 16:53:49
+# 解释器：C:\Users\lucky\AppData\Local\Doubao\User Data\sandbox_runtime\bases\772984f6fd3a8ae0ae7d2422cd7c2bfa\python\python.exe
 ============================================================
 
 $ python 阮依涵_C9_mvp.py add --front 二重积分交换积分次序的前提条件 --back 积分区域须为有限闭区域且被积函数连续可积；先画积分域再定限 --tag 高数

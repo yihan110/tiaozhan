@@ -1,0 +1,6 @@
+{"ts": "2026-11-07T16:07:26", "skill": "note_triage", "outcome": "ok", "summary": "用户：帮我分拣一下今天的笔记：明天要交 C4D demo；熵是信息量的期望值；记得改相对路径；哈哈好累；下周整理 AI 日志｜处理：tool:note_triage"}
+{"ts": "2026-11-07T16:08:29", "skill": "note_triage", "outcome": "error", "summary": "用户：帮我分拣一下今天的笔记：明天要交 C4D demo；熵是信息量的期望值；记得改相对路径；哈哈好累；下周整理 AI 日志｜处理：tool:note_triage"}
+{"ts": "2026-11-07T16:08:36", "skill": "study_card", "outcome": "ok", "summary": "用户：把这些做成记忆卡片：熵是信息量的期望值。条件概率是指在已知事件发生的前提下另一事件发生的概率。过拟合是指模型在训练集表现｜处理：tool:study_card(rule)"}
+{"ts": "2026-11-07T16:09:16", "skill": "note_triage", "outcome": "ok", "summary": "用户：帮我分拣一下今天的笔记：明天要交 C4D demo；熵是信息量的期望值；记得改相对路径；哈哈好累；下周整理 AI 日志｜处理：tool:note_triage"}
+{"ts": "2026-11-07T16:09:24", "skill": "study_card", "outcome": "ok", "summary": "用户：把这些做成记忆卡片：熵是信息量的期望值。条件概率是指在已知事件发生的前提下另一事件发生的概率。过拟合是指模型在训练集表现｜处理：tool:study_card(rule)"}
+{"ts": "2026-11-07T16:09:30", "skill": "note_triage", "outcome": "ok", "summary": "用户：谢谢，今天先到这里。｜处理：tool:note_triage"}

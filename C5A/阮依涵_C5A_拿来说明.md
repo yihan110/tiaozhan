@@ -11,7 +11,7 @@
 | 3 | **skills/bank-status/SKILL.md**<br>https://cdn.jsdelivr.net/gh/neolaf2/neoskills@main/skills/bank-status/SKILL.md | 该技能的触发场景、读取的文件、输出格式 | 《仓库分析》第三节技能 1 | 压缩成"只读仪表盘"一句话概括 |
 | 4 | **skills/skill-dedup/SKILL.md**<br>https://cdn.jsdelivr.net/gh/neolaf2/neoskills@main/skills/skill-dedup/SKILL.md | 三类去重（Exact/Diverged/Name-Similar）、dedup_scan.py 用法、dry-run/备份机制 | 《仓库分析》第三节技能 2 + 第四节"最有意思" | 提炼出"带真脚本、SHA256+相似度、可逆可回滚"三个亮点，作为我选它的理由 |
 | 5 | **挑战自带 CHALLENGE.md / materials/C5A.pdf** | 四级任务、提交清单、Git 命令速查表 | 《入门操作记录》《AAR》 | 把文档里的命令示例换成 Windows PowerShell 语境，并加了"谁来完成"的状态标注 |
-| 6 | **GitHub 官方入门文档（URL 见挑战资料推荐）**<br>https://docs.github.com/en/get-started ；Git 简明指南 https://rogerdudler.github.io/git-guide/index.zh.html | 注册、建仓、fork、clone 的标准步骤 | 《入门操作记录》第 1~4 步 | 把通用步骤写成针对本仓库（fork neolaf2/neoskills）的具体命令，并补了本机环境验证结果 |
+| 6 | **GitHub 官方入门文档（URL 见挑战资料推荐）**<br>https://docs.github.com/en/get-started ；Git 简明指南 https://rogerdudler.github.io/git-guide/index.zh.html | 注册、建仓、clone、分支、commit、PR 的标准步骤，以及"为什么推他人仓库需要 fork"的权限模型 | 《入门操作记录》第 1~8 步 | 把通用步骤写成针对 neoskills 本仓库的具体命令，并逐条附上本机真实输出与 exit code（见《终端操作实证》） |
 
 ## 2. 哪些是我自己的原创内容（非搬运）
 
@@ -22,6 +22,29 @@
 
 ## 3. 诚实声明
 
-- 本机**未完成** `git clone` 与本人账号 fork/注册，相关结论均基于上述公开镜像抓取的真实文本，
-  未编造任何目录、技能、提交记录或截图。
+- **已完成并留档**：`git clone --depth 1 https://github.com/neolaf2/neoskills.git` 成功（exit 0），
+  本地 `ls-files` 得到 130+ 条真实路径；另建分支 `ruanyihan/readme-note` 并完成真实 commit `5294a81`。
+- **未做且已标注**：Fork 与 Pull Request（需浏览器登录本人账号点击）；6 张账号/仓库页面截图待本人补拍。
+  这两项在包内均写为"未做"，没有用文字或图片冒充已完成。
+- 未编造任何目录、技能、提交记录或截图；v1 时期的直连失败记录也原样保留在 AAR 第四节。
 - 所有来源 URL 均可由评审自行打开复核（jsDelivr 镜像与 github.com/neolaf2/neoskills 内容同源）。
+
+---
+
+## 证据更新（2026-11-07 18:10）
+
+本节是对上文的时效更正：上文「截图待本人补拍」「fork 与 PR 未做」的表述，已被实际执行取代。
+
+2026-11-07 17:47–17:55，本人（GitHub 账号 `yihan110`）在本机真实操作并截图，五张已放入
+`阮依涵_C5A_screenshots/`，逐张画面已核验：
+
+| 文件 | 画面内容（已核验） |
+|---|---|
+| `01_neoskills仓库页.png` | `github.com/neolaf2/neoskills`，MIT License、19 forks、40 Commits、目录树 |
+| `02_git提交历史与分支.png` | 终端 `git log -2 --oneline` / `git branch -vv` / `git status -sb`，可见本人 commit `5294a81` 位于 `ruanyihan/readme-note` 分支 |
+| `03_fork成功.png` | `github.com/yihan110/neoskills`，顶部 `forked from neolaf2/neoskills`，含 Sync fork / Contribute |
+| `06_PR页面.png` | `github.com/yihan110/neoskills/pull/1`，标题 `Add Learning Note section for C5A challenge`，状态 Open，`1 commit from ruanyihan/readme-note` |
+| `06_分支与PR对比.png` | 分支与 PR 的对比视图 |
+
+仍未拍摄（可选项，不影响必答四问）：`01_账号主页.png`、`02_个人仓库README.png`。
+以上图片未做任何合成、拼接或挪用。

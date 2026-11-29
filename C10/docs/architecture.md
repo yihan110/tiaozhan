@@ -19,7 +19,7 @@
 ├──────────────────────────────────────────────┤
 │ L3 Agent Loop  KSTAR：K→S→T→Â→A→R→ΔR→Memory │
 ├──────────────────────────────────────────────┤
-│ L2 Skill       6 个已上线 Skill（见 skills/） │
+│ L2 Skill       7 个已上线 Skill（见 skills/） │
 ├──────────────────────────────────────────────┤
 │ L1 Memory      L1_raw / L2_episodes /        │
 │                L3_skills / L4_identity        │
@@ -51,7 +51,7 @@
 - **存什么**：从 ≥3 条同类 L2 经验抽象出的可复用行动计划。
 - **怎么写入**：当同一类事件在 L2 中出现 3 次以上，就新建一个 Skill 文件夹。
 - **怎么读取**：见 `AGENT.md` 的"调用规则"表。
-- **已上线 6 个**：notice-hardener / resume-expander / math-visual-tutor / debug-workflow / research-scanner / weekly-planning / aar-generator。
+- **已上线 7 个**：notice-hardener / resume-expander / math-visual-tutor / debug-workflow / research-scanner / weekly-planning / aar-generator，外加 memory-curator（负责 L1→L2→L3 的定期归并与淘汰，初期以 Skill 形式沉淀，尚未单独建目录）。
 
 ### L4 Identity（memory/L4_identity/）
 - **存什么**：我是谁、我能调什么工具、我的原则、长期目标。
@@ -92,6 +92,6 @@
 |------|------|------|
 | 存储格式 | 纯 Markdown | 不被 Obsidian/Notion 锁定，10 年后还能打开 |
 | 记忆层数 | 4 层（L1-L4） | 严格对应 CHALLENGE.md 的 KSTAR，不自己发明 |
-| Skill 数量 | 6 个 | 覆盖她真实高频场景，不凑数 |
+| Skill 数量 | 7 个 | 覆盖她真实高频场景，不凑数 |
 | 是否写代码 | 不写 | 她还在学 Python，先把"习惯"跑通，代码是后期优化 |
 | 备份 | 每月 push 一次 GitHub 私有仓 | 防手机丢失 / 电脑重装 |

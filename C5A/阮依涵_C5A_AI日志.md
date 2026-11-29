@@ -82,3 +82,23 @@
 - **是否有判断/纠偏**：是，纠正了"仓库自带大量技能"的错误预设。
 - **是否诚实记录失败**：是，clone 失败、超时都如实写进 AAR 和日志。
 - **一句话**：AI 是干活的手，但"先测连通、换通道、不伪造"这些判断是我（学生侧）提出来的。
+
+---
+
+## 证据更新（2026-11-07 18:10）
+
+本节是对上文的时效更正：上文「截图待本人补拍」「fork 与 PR 未做」的表述，已被实际执行取代。
+
+2026-11-07 17:47–17:55，本人（GitHub 账号 `yihan110`）在本机真实操作并截图，五张已放入
+`阮依涵_C5A_screenshots/`，逐张画面已核验：
+
+| 文件 | 画面内容（已核验） |
+|---|---|
+| `01_neoskills仓库页.png` | `github.com/neolaf2/neoskills`，MIT License、19 forks、40 Commits、目录树 |
+| `02_git提交历史与分支.png` | 终端 `git log -2 --oneline` / `git branch -vv` / `git status -sb`，可见本人 commit `5294a81` 位于 `ruanyihan/readme-note` 分支 |
+| `03_fork成功.png` | `github.com/yihan110/neoskills`，顶部 `forked from neolaf2/neoskills`，含 Sync fork / Contribute |
+| `06_PR页面.png` | `github.com/yihan110/neoskills/pull/1`，标题 `Add Learning Note section for C5A challenge`，状态 Open，`1 commit from ruanyihan/readme-note` |
+| `06_分支与PR对比.png` | 分支与 PR 的对比视图 |
+
+仍未拍摄（可选项，不影响必答四问）：`01_账号主页.png`、`02_个人仓库README.png`。
+以上图片未做任何合成、拼接或挪用。

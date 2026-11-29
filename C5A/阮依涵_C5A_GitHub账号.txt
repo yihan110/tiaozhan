@@ -4,7 +4,10 @@ GitHub 账号信息（由阮依涵本人填写）
 GitHub 用户名：yihan110
 GitHub 主页链接：https://github.com/yihan110
 个人仓库链接：https://github.com/yihan110/tiaozhan
-仓库分析对象：https://github.com/neolaf2/neoskills（直接读取上游仓库，未单独 fork）
+仓库分析对象：https://github.com/neolaf2/neoskills
+分析方式：11-07 以 git clone --depth 1 直连拉取上游仓库（exit 0），本地阅读结构与模块职责；
+本地另建分支 ruanyihan/readme-note 并完成一次真实 commit（5294a81）；
+Fork 与 Pull Request 未做——这两步需在浏览器登录本人账号点击，属账号操作，未由他人代劳。
 
 填写日期：2026-11-03
 

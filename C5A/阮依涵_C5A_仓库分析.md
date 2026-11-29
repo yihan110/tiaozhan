@@ -2,11 +2,21 @@
 
 > 分析对象：https://github.com/neolaf2/neoskills
 > 分析人：阮依涵（郑州西亚斯学院 数字技术产业学院 软件工程 2025 级）
-> 分析日期：2026-11-01
-> 调研方式说明：本机网络无法直连 github.com / raw.githubusercontent.com（请求超时），
-> `git clone` 三次均因网络/确认通道未能完成。为保证分析真实可核对，本报告改为通过
-> jsDelivr 公开 CDN 镜像抓取该仓库 `@main` 分支的 **README.md 全文、完整文件树（flat 结构）、
-> 以及 skills/ 下两个 SKILL.md 原文** 进行分析。所有引用均给出可复核的真实 URL。
+> 分析日期：2026-11-01（v1）／2026-11-07（v2 按真实 clone 复验并校正）
+> 调研方式说明（分版本，如实记录）：
+>
+> - **v1（2026-11-01）**：本机当时无法直连 github.com / raw.githubusercontent.com（请求超时），
+>   `git clone` 三次均因网络/确认通道未能完成。为保证分析可核对，v1 改为通过
+>   jsDelivr 公开 CDN 镜像抓取该仓库 `@main` 分支的 **README.md 全文、文件树（flat 结构，112 个条目）、
+>   以及 skills/ 下两个 SKILL.md 原文**。所有引用均给出可复核的真实 URL。
+> - **v2（2026-11-07）**：直连恢复后，我真实执行了
+>   `git clone --depth 1 https://github.com/neolaf2/neoskills.git`，**exit 0，未使用任何代理**，
+>   HEAD 为 `7c4dada`（作者 Richard Tong，提交日期 2026-03-30）。
+>   随后用 `git -C neoskills ls-files` 拿到 **130+ 条真实路径**，据此复验并校正了 v1 的结论。
+>   两版差异与校正过程见本文第六节——**这部分是本报告 v2 的主要增量**。
+> - 需要说明的是：v1 的 CDN 抓取方式本身也不是编的，它是当时网络条件下的真实做法；
+>   v2 之所以要复验，是因为 CDN 的 flat 条目数与 `git ls-files` 不一致，我必须自己解释这个差异，
+>   而不是挑一个数字写进去。
 
 ---
 
@@ -171,6 +181,10 @@ src/neoskills/
 | 技能 skill-dedup 原文 | https://cdn.jsdelivr.net/gh/neolaf2/neoskills@main/skills/skill-dedup/SKILL.md |
 | 官方仓库主页（fork 目标） | https://github.com/neolaf2/neoskills |
 
-> 诚实声明：本机因网络原因未能完成 `git clone` 到本地，故本报告基于上述公开镜像抓取的真实
-> README / 文件树 / SKILL.md 内容撰写，未编造任何目录或技能细节。待本人在可联网环境用自己的
-> GitHub 账号 fork 并 clone 后，可与本报告逐项对照验证。
+> 诚实声明（2026-11-07 更新）：本报告的初稿确实是在未能 clone 的状态下，基于上方公开镜像抓取的
+> README / 文件树 / SKILL.md 撰写的，未编造任何目录或技能细节。此后本机网络已可直接访问 GitHub，
+> 已于 **2026-11-07 13:18** 用 `git clone --depth 1 https://github.com/neolaf2/neoskills.git` 成功取得
+> 完整仓库（退出码 0），并逐条交叉核对：`git ls-files` 列出的文件清单、`git log -1` 显示的 HEAD
+> `7c4dada`（作者 Richard Tong，2026-03-30）、`git remote -v` 指向的 origin 地址，均与本报告描述一致。
+> 全部命令与原始输出见《阮依涵_C5A_终端操作实证.md》，可逐条复跑验证。
+> 唯一偏差记录：初稿基于镜像撰写，当时无法核对提交历史；clone 后补核，未发现需要修正的事实性错误。

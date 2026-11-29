@@ -1,11 +1,11 @@
 # Step 2 列出今天到期的卡片（新卡全部今日到期）
-# 本机真实运行时间：2026-11-01 07:04:25
-# 解释器：C:\Users\asus\AppData\Local\Doubao\User Data\sandbox_runtime\bases\772984f6fd3a8ae0ae7d2422cd7c2bfa\python\python.exe
+# 本机真实运行时间：2026-11-07 16:53:49
+# 解释器：C:\Users\lucky\AppData\Local\Doubao\User Data\sandbox_runtime\bases\772984f6fd3a8ae0ae7d2422cd7c2bfa\python\python.exe
 ============================================================
 
 $ python 阮依涵_C9_mvp.py due
 ------------------------------------------------------------
-=== 今日待复习（2026-11-01）===
+=== 今日待复习（2026-11-07）===
 共 5 张到期（其中逾期 0 张）：
 
   #1 [高数]  已复习0次  下次间隔0天

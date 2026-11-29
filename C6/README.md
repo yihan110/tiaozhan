@@ -69,6 +69,9 @@ python app.py
 ├── screenshots/                # 本机真实运行截图
 │   ├── 01_home.png             # 首页
 │   └── 02_result.png          # 分析结果页
+│   └── 03_demo首页.png          # demo 步骤1：首页
+│   └── 04_demo输入.png          # demo 步骤2：粘贴简历
+│   └── 05_demo分析结果.png          # demo 步骤3：四维打分结果
 ├── docs/
 │   ├── 部署说明.md             # Vercel / 本地分步指南
 │   ├── Demo录制说明.md
