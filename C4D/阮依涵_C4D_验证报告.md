@@ -1,7 +1,7 @@
 # 阮依涵_C4D_验证报告
 
-> 评估依据：`logs/turns.jsonl`（16 轮）与 `logs/demo_run_final_console.txt`（四轮演示）。
-> 未记录推理速度（tok/s）与内存峰值，因此本报告不编造性能数字；这些需在后端复跑后补测。
+> 评估依据：`logs/turns.jsonl`、`logs/demo_run_final_console.txt`（四轮演示）、`logs/ollama_evidence_2026-11-30.txt`（Ollama 真机复跑）。
+> 2026-11-30 本机 Ollama 复跑已记录推理速度：`gemma4:e2b` 纯 CPU 生成约 19.7–23.6 tok/s（详见证据文件，不另编内存峰值）。
 
 ## 一、可验证的行为证据
 
@@ -30,13 +30,13 @@
 
 | 级别 | 要求 | 现状 |
 |------|------|------|
-| Level 1 本地跑通对话 | 模型加载 + 一段介绍文字 | ⚠️ 曾在另一环境跑通留日志；2026-11-29 本机复测 `doctor` 仍为 `rule_based`（`ModuleNotFoundError: llama_cpp`），未在当前解释器加载模型 |
-| Level 2 函数调用 + 交互式地图 | 结构化地点数据 + 地图 HTML | ⚠️ 地图 HTML 骨架已落（`阮依涵_C4D_map.html`，6 点 Leaflet，可缩放/点击，人工预置示例数据）；结构化调用框架已具备；模型生成地点 JSON 待后端接通 |
+| Level 1 本地跑通对话 | 模型加载 + 一段介绍文字 | ✅ 2026-11-30 本机 Ollama 加载 `gemma4:e2b` 成功，`doctor` 显示 `selected=ollama`，多轮中文问答落日志；纯 CPU 约 19.7–23.6 tok/s |
+| Level 2 函数调用 + 交互式地图 | 结构化地点数据 + 地图 HTML | ⚠️ 地图 HTML 骨架已落（`阮依涵_C4D_map.html`，6 点 Leaflet，可缩放/点击，人工预置示例数据）；结构化调用框架已具备；模型生成地点 JSON 待补 |
 | Level 3 完整 Agent 技能包 | 多轮/多工具/代码生成/视觉 | ❌ 未涉及 |
 | Level 4 极限优化与对比 | 多模型/多设备/量化对比报告 | ❌ 未涉及 |
 
 ## 四、待补测量项
 
-- 复跑后补：模型型号/版本、后端工具版本、设备信息、首 token 延迟、tok/s、内存峰值；
-- 地图产物：当前为人工预置示例数据（`agent/map_data.json` + `阮依涵_C4D_map.html`）；后端接通后补本地模型生成的地点 JSON 与对应重新渲染的 HTML；
-- 与 Gemma 4 E2B 在同任务上的输出质量/速度对比（若后续补装）。
+- 已补（2026-11-30）：模型型号 `gemma4:e2b`、Ollama 0.40.19、设备 i5-13420H / 23.7GB / UHD 集显、生成 tok/s（19.7–23.6）；首 token 延迟与内存峰值未单独记录。
+- 地图产物：当前为人工预置示例数据（`agent/map_data.json` + `阮依涵_C4D_map.html`）；待补本地模型生成的地点 JSON 与对应重新渲染的 HTML。
+- 多模型/多设备/量化对比（Level 4）未涉及。

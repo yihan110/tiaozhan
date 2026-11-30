@@ -39,20 +39,19 @@
 
 ## 三、模型与后端说明（如实标注）
 
-- 挑战要求运行 **Gemma 4 家族**模型；本机成功跑通时使用的是同量级开源模型 **qwen2.5-0.5b-instruct-q4_k_m.gguf（Q4_K_M 量化，纯 CPU 推理）**，**未使用 Gemma 4**，这是与题目要求的明确偏差。
+- **2026-11-30 已在本机用 Ollama 跑通题目指定的 Gemma 4 家族**：Ollama 0.40.19 监听 `127.0.0.1:11434`，拉取 `gemma4:e2b`（4.6GB，ID `b37049369adf`）；`doctor` 探测 `selected=ollama`、`model=gemma4:e2b`；纯 CPU（i5-13420H 集显）本地推理，生成速度约 **19.7–23.6 tok/s**，多轮切题中文回答已落日志。证据：`logs/ollama_evidence_2026-11-30.txt`、`output_screenshots/`。
 - 后端做成可插拔：`llama_cpp`（llama.cpp Python 绑定，纯 CPU）→ `ollama`（本地 Ollama 服务，原生 `/api/generate`，纯标准库，默认标签 `gemma4:e2b`，可用 `OLLAMA_MODEL` / `OLLAMA_HOST` 覆盖）→ 都不可用时退化为 `rule_based`（关键词规则路由），程序不崩、日志记录退化原因。
-- **当前阻塞**：2026-11-29 在本机复测：GGUF 权重在位（468.6MB），但未装 `llama-cpp-python` 绑定，`doctor` 探测退化为 `rule_based`（日志见 `logs/doctor_2026-11-29.txt`）；2026-11-30 复测本机未安装 Ollama、11434 端口不可达，`ollama` 后端代码已写入但无服务可探测。
-  - 尝试记录：Python 3.13.18 与 3.10.11 各建隔离 venv，华为镜像与官方 PyPI 均未提供 Windows 预编译 wheel；该包官方不在 PyPI 发布 Windows 轮子，需源码编译，而本机无 `cmake` 与 MSVC `cl` 工具链，源码编译不可行。
-  - 解除路径：装 Ollama 后 `ollama pull gemma4:e2b`，`doctor` 会自动探测 `127.0.0.1:11434` 切到 `ollama` 后端；或在装有 Visual Studio Build Tools / CMake 的环境装好 `llama-cpp-python`，再复跑本地推理并补运行截图。
+- 历史记录：早先流程验证用过 `qwen2.5-0.5b-instruct-q4_k_m.gguf`（0.5B）作流程跑通样例；当前以 Gemma4 e2b 为准。`llama-cpp-python` 在 Python 3.13/3.10 无 Windows 预编译 wheel、本机缺 cmake/MSVC 工具链，源码编译不可行，因此本地推理由 Ollama 后端承接。
+- Ollama 安装包、模型权重与本机缓存**不纳入版本库**，属临时复现环境；取证完成后按要求清理。
 
 ## 四、对照题目交付物的缺口
 
 | 题目要求 | 状态 |
 |----------|------|
-| 本地跑通模型并完成对话 | ⚠️ 曾在另一环境跑通并留日志；当前环境依赖未复装 |
+| 本地跑通模型并完成对话 | ✅ 本机 Ollama 跑通 `gemma4:e2b`，多轮中文问答落日志（`logs/ollama_evidence_2026-11-30.txt`、`logs/turns.jsonl`） |
 | 函数调用 / 结构化输出 | ✅ 已实现 JSON 工具调用解析（花括号配平 + 字符串感知）+ 规则兜底 |
-| 交互式地图 HTML（西亚斯周边 ≥5 标记点） | ⚠️ 静态地图骨架已落（`阮依涵_C4D_map.html`，6 点 Leaflet，可缩放/点击）；坐标为人工预置示例数据，待本地模型后端接通后由模型结构化输出替换（脚本钩子已预留） |
-| 运行截图（模型名 + 设备信息 + 推理速度 tok/s） | ❌ 未拍 |
+| 交互式地图 HTML（西亚斯周边 ≥5 标记点） | ⚠️ 静态地图骨架已落（`阮依涵_C4D_map.html`，6 点 Leaflet，可缩放/点击）；坐标为人工预置示例数据，待模型结构化输出替换（脚本钩子已预留） |
+| 运行截图（模型名 + 设备信息 + 推理速度 tok/s） | ✅ 见 `output_screenshots/`（模型 `gemma4:e2b`、i5-13420H、UHD 集显、19.7–23.6 tok/s）；设备信息见同目录 `device_ollama.txt` |
 | 方案设计 / 验证报告 / 教学说明 / AI 日志 / 拿来说明 | ✅ 本目录已补齐 |
 
 ## 五、复现入口

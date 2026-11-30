@@ -107,7 +107,8 @@ class OllamaBackend:
         self.model = model
         self.host = host
 
-    def complete(self, prompt: str, max_tokens: int = 320) -> str:
+    def complete(self, prompt: str, max_tokens: int = 512) -> str:
+        # Gemma4 自带思考链，思考会先占一段 token；预算给足，避免结论被截断成空串。
         payload = {
             "model": self.model,
             "prompt": prompt,

@@ -6,9 +6,9 @@
 - 本机为集显 + 纯 CPU，无需 CUDA；
 - 本地权重放入 `runtime/models/`（`.gguf`，大于 100MB 才会被识别；该目录已被 `.gitignore` 排除，需自行下载）。
 
-## 2. 安装本地推理后端（当前阻塞点）
+## 2. 安装本地推理后端
 
-当前解释器未装 `llama-cpp-python`，直接运行会落到规则后端。2026-11-29 本机复测：Python 3.13.18 与 3.10.11 各建隔离 venv，华为镜像与官方 PyPI 均未提供 Windows 预编译 wheel；源码编译需本机有 CMake 与 MSVC `cl` 工具链，当前机器两者都缺。按后端类型二选一：
+2026-11-30 已按**方案 B（Ollama）**在本机跑通 `gemma4:e2b`（纯 CPU，约 19.7–23.6 tok/s）；`llama-cpp-python` 方案 A 仍受 Windows 轮子/编译工具链限制。两种后端按下面二选一：
 
 **方案 A：llama.cpp Python 绑定（代码默认后端）**
 ```bash
@@ -46,4 +46,4 @@ python local_agent.py skill note_triage --text "明天交作业；熵是信息�
 - **`selected=rule_based` / `backend_error: no gguf model found`**：权重没放对目录，或文件小于 100MB（未下载完）。
 - **`ModuleNotFoundError: llama_cpp`**：后端绑定未安装，回到第 2 步；未装前程序仍可用规则后端跑通技能链路。
 - **模型输出逗号/字符循环**：代码已加 `repeat_penalty=1.18` 与重复截断；若仍崩，换更大参数量模型或降低温度。
-- **想换 Gemma 4**：下载对应 `.gguf` 放入 `runtime/models/`，`detect_backend` 会自动识别；型号、量化、设备、速度需补进《验证报告》。
+- **Ollama 后端未选中**：确认 `127.0.0.1:11434` 可访问、`ollama list` 里有 `gemma4:e2b`；`doctor` 探测到服务后 `selected=ollama`。型号、设备、速度见 `logs/ollama_evidence_2026-11-30.txt` 与 `output_screenshots/`。

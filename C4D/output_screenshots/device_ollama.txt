@@ -1,0 +1,8 @@
+captured_at: 2026-11-30 23:32:33
+os: Microsoft Windows 11 家庭版 中文版
+cpu: 13th Gen Intel(R) Core(TM) i5-13420H
+memory_gb: 23.7
+free_memory_gb: 3.7
+gpu: Intel(R) UHD Graphics
+ollama_model: gemma4:e2b
+ollama_host: http://127.0.0.1:11434

@@ -4,7 +4,7 @@
 
 1. **题目 CHALLENGE.md（C4D 本地大模型 Agent）**
    - 借鉴：本地推理、函数调用/结构化输出、Agent 多步能力、本地数据主权的目标框架；Level 1–4 分级。
-   - 改动：题目指定 Gemma 4 家族，本机实际使用 qwen2.5-0.5b-instruct 0.5B 量化模型验证流程；技能方向由题目示例的"地图生成"调整为本机可跑通的"笔记分拣 / 记忆卡片"。
+   - 改动：题目指定 Gemma 4 家族，2026-11-30 已在本机用 Ollama 跑通 `gemma4:e2b`（纯 CPU，约 19.7–23.6 tok/s）；早期流程验证曾用 qwen2.5-0.5b 0.5B 量化模型跑通链路。技能方向由题目示例的"地图生成"调整为本机可跑通的"笔记分拣 / 记忆卡片"。
 
 2. **llama.cpp 本地推理思路**
    - 借鉴：CPU 纯本地加载 `.gguf`、`n_ctx`/线程数/`repeat_penalty`/stop 等推理参数的用法。
@@ -26,5 +26,5 @@
 ## 依赖与工具
 
 - Python 标准库（json/os/re/sys/inspect/datetime）；
-- 可选依赖：`llama-cpp-python`（本地推理后端；当前环境未安装，缺省时走规则后端）；
+- 本地推理后端：Ollama 0.40.19（本机 `127.0.0.1:11434`，模型 `gemma4:e2b`，临时复现环境，不入库）；`llama-cpp-python` 为可选 GGUF 后端，当前环境未装；
 - 本地权重：`runtime/models/*.gguf`（体积大，已 `.gitignore`，不入库）。
