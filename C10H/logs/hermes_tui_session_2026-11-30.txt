@@ -1,0 +1,57 @@
+C10H · Hermes 交互 TUI 会话记录（2026-11-30）
+======================================================================
+执行环境：Windows 原生，Hermes Agent v0.23.5（2026.9.24），Python 3.14.9
+Provider：zai（z.ai / ZhipuAI GLM），模型 glm-4-flash
+端点：https://open.bigmodel.cn/api/paas/v4（OpenAI 兼容）
+Key：存放于本机 %LOCALAPPDATA%\hermes\.env 的 GLM_API_KEY（仅本机，未提交 git；本日志不记明文）
+
+----------------------------------------------------------------------
+一、本次会话真实信息（来自 TUI 界面状态）
+----------------------------------------------------------------------
+Session：4841f172
+模型：glm-4-flash（界面左下角显示 "glm-4-flash · Nous Research"，底部状态条 "glm 4 flash"）
+工具集：18 tools；技能：38 skills（9 个分类）
+系统提示词：16,107 chars
+工作目录：C:\Users\lucky\AppData\Local\hermes\bin
+可用工具（界面列出）：
+  browser-use: browser_exec
+  clarify: clarify
+  code_execution: execute_code
+  delegation: delegate_task
+  file: patch, read_file, search_files, write_file
+  memory: memory
+  other: tool_call, tool_describe, tool_search
+  skills: skill_manage, skill_view, skills_list
+  （and 2 more toolsets…）
+
+----------------------------------------------------------------------
+二、首轮真实问答（会话内观察记录）
+----------------------------------------------------------------------
+用户输入：用一句话介绍你自己。
+模型应答：我是一个能够帮助用户完成各种任务的智能助手。
+
+说明：该轮问答在本机 Hermes 交互 TUI（hermes chat --tui）会话内真实产生，
+模型经 zai / glm-4-flash 链路返回；应答为通用自我介绍，未作美化或润色。
+
+----------------------------------------------------------------------
+三、落盘截图与受限说明（如实）
+----------------------------------------------------------------------
+截图文件：output_screenshots/C10H_Hermes_TUI_对话_glm4flash_2026-11-30.png
+截图内容：Hermes TUI 启动界面，可见版本号 v0.23.5、模型 glm-4-flash、
+  18 tools / 38 skills、Session 4841f172 与工具清单。
+
+受限项：本轮取证过程中，终端窗口在当前会话环境内被桌面前台锁定拦截，
+  无法把已展开的首轮问答对话区滚动到落盘截图可视范围内；GCU 桌面接管进入
+  暂停态后无法继续定位输入控件。因此落盘截图为 TUI 启动界面，问答对话原文
+  以本日志第二节为准，未伪造问答画面截图、未对截图去水印或补画对话文字。
+
+----------------------------------------------------------------------
+四、其他在案硬证据
+----------------------------------------------------------------------
+- logs/hermes_zai_realcall_2026-11-30.txt：5 条非交互单次真实调用（1+1、概念问答、
+  .env 读 Key、翻译、清单规划），含真实返回原文与概念错题标注。
+- logs/hermes_tools_list_2026-11-30.txt：非交互 `hermes tools list` 导出的工具集清单。
+- logs/install_verify_2026-11-29.txt：安装/doctor 自检记录。
+
+边界：未伪造任何平台后台数据、未编造成绩或远端状态；模型概念错题与输出小瑕疵
+均在对应日志标注，未做美化。

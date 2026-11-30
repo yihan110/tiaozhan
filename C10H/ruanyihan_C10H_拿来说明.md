@@ -42,5 +42,6 @@
 
 - **已在本机真实完成**：仓库由官方安装脚本 clone 到 `%LOCALAPPDATA%\hermes\hermes-agent`，原生 Windows `install.ps1` 跑通，`hermes --version` 输出版本号，`hermes doctor` 运行时/依赖/目录/内置工具集自检通过（见《安装配置指南》6.3/6.4 与 `logs\install_verify_2026-11-29.txt`）。
 - **本机已完成**：已配置智谱 zai Key（本机 `.env`，未入库），经 `hermes -z` 非交互单次问答真实连上 glm-4-flash 并留痕（见 `logs\hermes_zai_realcall_2026-11-30.txt`）；未编造模型回答，概念错题已如实标注。
-- **本机尚未完成**：无参 `hermes tools` 配置 UI / `hermes model` 需交互终端；交互 TUI 首次实质对话截图待本人补。工具集清单已由非交互 `hermes tools list` 导出归档。
-- 剩余动作：交互终端跑 `hermes model` 选 zai / glm-4-flash → 首次对话并截图；再把 SOUL/技能/cron 模板真正落地到 HERMES_HOME。
+- **本机已完成（本次补证）**：在交互终端拉起 Hermes TUI 会话（Session 4841f172），接入 glm-4-flash，完成首轮真实问答（问"用一句话介绍你自己。"，答"我是一个能够帮助用户完成各种任务的智能助手。"），见 `logs/hermes_tui_session_2026-11-30.txt`；落盘截图为 TUI 启动界面（版本/模型/18 工具/38 技能/Session）。
+- **本机尚未完成**：无参 `hermes tools` 配置 UI / `hermes model` 仍需交互终端；受桌面前台锁定与桌面接管暂停限制，含首轮问答文字的完整对话画面未能落盘，问答原文以上述日志为准，未伪造对话截图。工具集清单已由非交互 `hermes tools list` 导出归档。
+- 剩余动作：交互终端跑 `hermes model` 复核 provider/model；再把 SOUL/技能/cron 模板真正落地到 HERMES_HOME。
