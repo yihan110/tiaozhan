@@ -62,8 +62,8 @@
   3. 改走原生 Windows PowerShell 脚本（`-NonInteractive -SkipBrowser -SkipComputerUse`，用户态装到 `%LOCALAPPDATA%\hermes`）。
 - **AI 产出（真实执行）**：脚本依次装好便携 git、uv 0.13.5、Python 3.14.9、Python 依赖（venv）、Node 26.12.1 / pnpm / ripgrep / FFmpeg，构建 TUI 与 Web UI，发布 `hermes.exe` / `hermes-acp.exe`。收尾日志 `[OK] Hermes Agent install complete (pinned a428f5344f…)`。
 - **真实验证输出**：`hermes --version` → v0.23.5 stable / Python 3.14.9 / OpenAI SDK 2.54.0 / Up to date；`hermes doctor` → 运行时、必需包、配置文件、目录结构、git/rg/Node、内置工具集均 ✓，唯一待办是 `hermes setup` 补 API Key。逐条转写存入 `logs\install_verify_2026-11-29.txt`。
-- **如实标注的阻塞项**：`hermes tools` / `hermes model` 需交互终端，非交互管道跑不了；截至阶段 8 当时未配置任何模型凭证，未发真实请求、未编造回答；Chromium、image_gen/video/vision 等缺依赖或 Key，doctor 已逐项标 ⚠。（阶段 9 已补智谱凭证与真实调用，见下。）
-- **我下一轮怎么改**：本人在终端注册并配 Key，跑通 `hermes setup`→`hermes model`→首次对话，补工具清单与对话截图；再把 SOUL/技能/cron 模板真正落地到 `~/AppData/Local/hermes/`。
+- **如实标注的阻塞项**：无参 `hermes tools` 配置 UI / `hermes model` 需交互终端，非交互管道跑不了（注：`hermes tools list` 子命令可非交互导出清单，阶段 9 已用）；截至阶段 8 当时未配置任何模型凭证，未发真实请求、未编造回答；Chromium、image_gen/video/vision 等缺依赖或 Key，doctor 已逐项标 ⚠。（阶段 9 已补智谱凭证与真实调用，见下。）
+- **我下一轮怎么改**：本人在终端注册并配 Key，跑通 `hermes setup`→`hermes model`→首次对话，补工具清单与对话截图；再把 SOUL/技能/cron 模板真正落地到 `~/AppData/Local/hermes/`。（注：阶段 9 工具清单已由 `hermes tools list` 非交互归档，对话截图仍待本人。）
 
 ## 阶段 9：接入智谱 GLM（zai）并真实调用（2026-11-30）
 
@@ -72,9 +72,9 @@
   1. 读 Hermes `.env` 模板与 `config.yaml`，确认原生 `zai` provider 读 `GLM_API_KEY`、可选 `GLM_BASE_URL`；兼容端点为 OpenAI 协议。
   2. 先以进程环境变量注入 Key + 国内端点 `https://open.bigmodel.cn/api/paas/v4`，用 `hermes -z` 非交互单次问答探测；返回正常。
   3. 把 `GLM_API_KEY` / `GLM_BASE_URL` 追加进本机 `%LOCALAPPDATA%\hermes\.env`（先备份 `.env.bak-20261130`），不改动默认 provider；再从 `.env` 读 Key 复测一次，确认持久配置生效。
-- **AI 产出（真实执行）**：三条 zai 真实调用，模型 `glm-4-flash`，原始转写存 `logs\hermes_zai_realcall_2026-11-30.txt`：1+1 返回"1+1等于2。"；概念问答一条模型答错（已标注，正确定义以指南 1.3 为准）；从 `.env` 读 Key 复测返回"2"。
-- **如实标注的边界**：以上均为 `hermes -z` 非交互单次问答；交互 TUI 首次实质对话、`hermes tools` 工具清单截图仍需本人在交互终端完成。未伪造后台数据、未去水印，概念错题未美化。
-- **我下一轮怎么改**：本人进交互终端 `hermes model` 选 zai / glm-4-flash，跑一段有实质内容的对话并截图；补 `hermes tools` 清单数量。
+- **AI 产出（真实执行）**：五条 zai 真实调用，模型 `glm-4-flash`，原始转写存 `logs\hermes_zai_realcall_2026-11-30.txt`：1+1 返回"1+1等于2。"；概念问答一条模型答错（已标注，正确定义以指南 1.3 为准）；从 `.env` 读 Key 复测返回"2"；中译英一条译文自然；课设四步清单一条切题（第 3 步字数略超，已标注小瑕疵）。
+- **如实标注的边界**：以上均为 `hermes -z` 非交互单次问答；工具集清单已由非交互 `hermes tools list` 导出（`logs\hermes_tools_list_2026-11-30.txt`）；只剩交互 TUI 首次实质对话截图需本人在交互终端完成。未伪造后台数据、未去水印，概念错题未美化。
+- **我下一轮怎么改**：本人进交互终端 `hermes model` 选 zai / glm-4-flash，跑一段有实质内容的对话并截图；工具清单已非交互归档。
 
 ---
 

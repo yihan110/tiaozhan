@@ -34,8 +34,8 @@
 > Hermes 本体已在本机原生 Windows 安装成功，智谱 zai Key 已备进本机 `.env`（见第四节证据）。下面只剩交互终端对话类环节。
 
 1. **（已完成）接入模型**：本机 `.env` 已配 `GLM_API_KEY` / `GLM_BASE_URL`（智谱 zai，glm-4-flash）；非交互 `hermes -z` 问答已跑通。
-2. **交互终端完成首次对话**：在自己的终端跑 `hermes model` 选 zai / glm-4-flash → 进入 `hermes` 交互界面完成一段有实质内容的对话（指南第 3 节）。`hermes tools` / `hermes model` 需交互终端，非交互管道跑不了。
-3. **补真实证据**：把 `hermes tools` 工具清单、首次对话截图/录屏归档进本目录（命名 `ruanyihan_C10H_安装记录.md` / demo 截图）。
+2. **交互终端完成首次对话**：在自己的终端跑 `hermes model` 选 zai / glm-4-flash → 进入 `hermes` 交互界面完成一段有实质内容的对话（指南第 3 节）。`hermes model` / 无参 `hermes tools` 需交互终端；`hermes tools list` 已可非交互导出清单。
+3. **补真实证据**：工具集清单已由 `hermes tools list` 归档（`logs\hermes_tools_list_2026-11-30.txt`）；剩余把首次 TUI 对话截图/录屏归档进本目录（命名 `ruanyihan_C10H_安装记录.md` / demo 截图）。
 4. **落地定制**：把 SOUL.md、exam-ocr-cleanup 技能、cron 任务真的写进 `~/AppData/Local/hermes/` 对应位置并跑一周，让它积累 USER.md 记忆。
 5. **（进阶）** 接 Telegram/Discord（Level 2）、配两个模型对比（Level 3）；按需 `hermes pm install chromium` 补浏览器工具。
 
@@ -63,4 +63,4 @@
 | AI 使用质量(20) | AI 日志 9 阶段多轮迭代、prompt 优化轨迹清晰 |
 | 复盘质量(20) | AAR 含失败经验与具体改进方案 |
 
-> 剩余风险项：模型链路已用智谱 zai 非交互问答跑通，但缺交互 TUI 实质对话与 `hermes tools` 清单截图（需本人在交互终端完成），已在第三节列出补做路径；安装运行本身已在本机实测成功。
+> 剩余风险项：模型链路已用智谱 zai 非交互问答跑通，工具集清单已由 `hermes tools list` 非交互导出；仍缺交互 TUI 实质对话截图（需本人在交互终端完成），已在第三节列出补做路径；安装运行本身已在本机实测成功。

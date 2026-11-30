@@ -42,5 +42,5 @@
 
 - **已在本机真实完成**：仓库由官方安装脚本 clone 到 `%LOCALAPPDATA%\hermes\hermes-agent`，原生 Windows `install.ps1` 跑通，`hermes --version` 输出版本号，`hermes doctor` 运行时/依赖/目录/内置工具集自检通过（见《安装配置指南》6.3/6.4 与 `logs\install_verify_2026-11-29.txt`）。
 - **本机已完成**：已配置智谱 zai Key（本机 `.env`，未入库），经 `hermes -z` 非交互单次问答真实连上 glm-4-flash 并留痕（见 `logs\hermes_zai_realcall_2026-11-30.txt`）；未编造模型回答，概念错题已如实标注。
-- **本机尚未完成**：`hermes tools` / `hermes model` 需交互终端，尚未在终端截图；交互 TUI 首次实质对话截图也待本人补。
-- 剩余动作：交互终端跑 `hermes model` 选 zai / glm-4-flash → 首次对话，补工具清单与对话截图；再把 SOUL/技能/cron 模板真正落地到 HERMES_HOME。
+- **本机尚未完成**：无参 `hermes tools` 配置 UI / `hermes model` 需交互终端；交互 TUI 首次实质对话截图待本人补。工具集清单已由非交互 `hermes tools list` 导出归档。
+- 剩余动作：交互终端跑 `hermes model` 选 zai / glm-4-flash → 首次对话并截图；再把 SOUL/技能/cron 模板真正落地到 HERMES_HOME。

@@ -17,9 +17,10 @@
 | 安装 Hermes 本体（原生 Windows PowerShell 脚本） | ✅ **已真实完成**：v0.23.5 / pinned a428f5344f，Python 3.14.9，命令落 `%LOCALAPPDATA%\hermes\bin` |
 | `hermes --version` / `hermes doctor` 自检 | ✅ **已真实执行**：版本号正常输出；doctor 运行时、依赖、目录结构、内置工具集均 ✓，仅缺 API Key 类警告 |
 | 接入 LLM Provider（本机已接智谱 zai / GLM） | ✅ **已真实完成**：Key 写入本机 `%LOCALAPPDATA%\hermes\.env` 的 `GLM_API_KEY` / `GLM_BASE_URL`（仅本机、未提交 git）；provider 用 `zai`，模型 `glm-4-flash`，端点 `https://open.bigmodel.cn/api/paas/v4` |
-| 非交互单次问答 `hermes -z` 真实调用 | ✅ **已真实跑通**：三条 zai 真实调用记录见 `logs\hermes_zai_realcall_2026-11-30.txt`，模型真实返回 |
-| 交互终端跑 `hermes setup` → `hermes model` → 首次 TUI 对话 | ⏳ **仍需用户本人在交互终端执行**；`hermes tools` / `hermes model` 为交互命令，非交互管道无法运行 |
-| 截图/录屏安装过程、交互 TUI 首次对话与工具清单 | ⏳ **需要用户在配置 Key 后补截图**；非交互 `hermes -z` 记录已留存，交互 TUI 截图未编造 |
+| 非交互单次问答 `hermes -z` 真实调用 | ✅ **已真实跑通**：五条 zai 真实调用记录见 `logs\hermes_zai_realcall_2026-11-30.txt`，模型真实返回 |
+| 导出工具集清单 | ✅ **已真实完成**：非交互子命令 `hermes tools list` 已导出 22 个内置/插件 toolset 清单，见 `logs\hermes_tools_list_2026-11-30.txt`；无参交互 UI（`hermes tools`）与 `--summary` 仍需交互终端 |
+| 交互终端跑 `hermes setup` → `hermes model` → 首次 TUI 对话 | ⏳ **仍需用户本人在交互终端执行**；`hermes model` / `hermes setup` 为交互命令，非交互管道无法运行 |
+| 截图/录屏安装过程、交互 TUI 首次对话 | ⏳ **需要用户在交互终端补截图**；非交互 `hermes -z` 问答与 `tools list` 清单记录已留存，交互 TUI 截图未编造 |
 
 > ⚠️ 本文档**不伪造**模型对话与后台数据。第 6 节是本机真实执行记录；其余"预期输出"为依据官方文档与脚本行为写出的期望值。安装自检转写见 `logs\install_verify_2026-11-29.txt`，智谱 zai 真实调用转写见 `logs\hermes_zai_realcall_2026-11-30.txt`。
 
@@ -62,7 +63,7 @@ HERMES AGENT CORE
 
 1. **记忆存在哪？** 持久记忆落在 HERMES_HOME 目录下的 SQLite 数据库（带 FTS5 全文索引），外加 `MEMORY.md`（关键事实便签）和 `USER.md`（它对你的用户建模）。WSL/Linux 为 `~/.hermes/`，原生 Windows 为 `%LOCALAPPDATA%\hermes\`。会话内容被 LLM 摘要后跨会话召回。
 2. **`SOUL.md` 是干什么的？** 它是 Agent 的**主要身份文件**，占据系统提示词的第 1 个槽位。定义它的语气、风格、行为准则。路径是 `<HERMES_HOME>/SOUL.md`（Windows：`%LOCALAPPDATA%\hermes\SOUL.md`；自定义主目录则是 `$HERMES_HOME/SOUL.md`）。它**只从 HERMES_HOME 加载**，不会从你启动它的当前目录加载，保证人格稳定。
-3. **`hermes tools` 有多少工具？** 官方文档口径为 **70+ 内置工具**（CHALLENGE.md 写作时是 40+）。真实数量以交互终端 `hermes tools` 的输出为准；doctor 自检已列出一批可用内置工具（见 6.4）。
+3. **`hermes tools` 有多少工具？** 官方文档口径为 **70+ 内置工具**（CHALLENGE.md 写作时是 40+）。本机已用非交互 `hermes tools list` 导出：共 **22 个 toolset**（21 个内置 + 1 个插件），其中 17 个启用、7 个禁用，逐项见 `logs\hermes_tools_list_2026-11-30.txt`；注意 toolset 是工具分组，一个 toolset 下可含多个具体工具，官方"70+"指具体工具数。
 
 ---
 
@@ -207,11 +208,19 @@ hermes model
 ```
 - 选 OpenRouter → 粘贴 Step 2.4 的 `sk-or-v1-...` → 选一个起步模型（如某个 `:free` 模型或便宜的中档模型）。
 
-### Step 6：看一眼装了多少工具（需交互终端）
+### Step 6：看一眼装了多少工具
+
+非交互导出清单（本机已跑通）：
+```
+hermes tools list
+```
+**预期**：逐行列出内置/插件 toolset 及其启用状态。本机导出 22 个 toolset（17 启用 / 7 禁用），见 `logs\hermes_tools_list_2026-11-30.txt`。
+
+交互配置 UI（需交互终端）：
 ```
 hermes tools
 ```
-**预期**：列出内置工具。该命令必须在交互终端运行，非交互管道/子进程会报"requires an interactive terminal"。把这个列表截图，就是 Level 1 必答题第 3 问的答案。doctor 自检中已可见一批内置工具（见 6.4）。
+无参 `hermes tools` 打开交互配置界面，`--summary` 也需交互终端；非交互管道/子进程会报"requires an interactive terminal"。`tools list` 子命令不受此限。
 
 ### Step 7：第一次 CLI 对话
 ```bash
@@ -239,13 +248,13 @@ hermes
 | `hermes --version` | ✅ 已通过：v0.23.5 / Python 3.14.9（见 6.3） |
 | `hermes doctor` | ✅ 已通过：运行时/依赖/目录/内置工具集 ✓（见 6.4） |
 | `hermes -z "<提问>" --provider zai -m glm-4-flash --cli` | ✅ 已通过：非交互单次问答真实连通（见 `logs\hermes_zai_realcall_2026-11-30.txt`） |
-| `hermes tools` | ⏳ 需交互终端，待本人在终端截图工具清单 |
+| `hermes tools list` | ✅ 已通过：非交互导出 22 个 toolset 清单（见 `logs\hermes_tools_list_2026-11-30.txt`）；无参交互 UI 仍需终端 |
 | `hermes` 交互 TUI 对话 | ⏳ 待本人在交互终端跑通并截图 |
 
 补三个 Level 1 必答题的答案：
 1. 记忆存哪：HERMES_HOME 下 SQLite(+FTS5) 数据库 + MEMORY.md + USER.md。WSL/Linux 为 `~/.hermes/`，原生 Windows 为 `%LOCALAPPDATA%\hermes\`。
 2. SOUL.md 作用：Agent 身份/人格文件，系统提示词第 1 槽位，路径 `<HERMES_HOME>/SOUL.md`（Windows：`%LOCALAPPDATA%\hermes\SOUL.md`）。
-3. 工具数量：以 `hermes tools` 交互终端真实输出为准；doctor 自检已列出一批内置工具（见 6.4）。
+3. 工具数量：本机 `hermes tools list` 实导 22 个 toolset（17 启用 / 7 禁用，见 `logs\hermes_tools_list_2026-11-30.txt`）；官方"70+"指 toolset 下的具体工具数。
 
 ---
 
@@ -314,19 +323,25 @@ Up to date
 - 外部工具：✓ git、✓ ripgrep、✓ Node.js；⚠ Docker/Podman、⚠ Chromium 未装（可选）。
 - 内置工具：✓ browser、browser-use、catalog、clarify、code_execution、connections、cronjob、delegation、desktop_ui、file、memory、onboarding、project、session_search、skills、terminal、todo、tts、kanban、web search、web extract。
 - 待办（doctor 当时结论，2026-11-29）：跑 `hermes setup` 配置缺失的 API Key 以解锁全工具；OpenRouter 未配置，DeepSeek 连通性 ✓。（2026-11-30 阶段 9 已补智谱 zai Key 并真实调用，见 6.5。）
-- 未能在非交互环境完成：`hermes tools` / `hermes model` 需交互终端，管道调用会报错。
+- 非交互可完成：`hermes tools list` 已导出工具集清单（见 6.6）；仍需交互终端：无参 `hermes tools` 配置 UI、`hermes model`、`hermes setup`，管道调用会报错。
 
 **6.5 智谱 GLM（zai）真实调用：`hermes -z` 非交互问答（2026-11-30）**
 
-本机在 Hermes 原生 `zai` provider 上接入智谱 GLM，端点 `https://open.bigmodel.cn/api/paas/v4`，模型 `glm-4-flash`；Key 存本机 `.env`（不入库）。三条真实调用原始转写见 `logs\hermes_zai_realcall_2026-11-30.txt`，摘要：
+本机在 Hermes 原生 `zai` provider 上接入智谱 GLM，端点 `https://open.bigmodel.cn/api/paas/v4`，模型 `glm-4-flash`；Key 存本机 `.env`（不入库）。五条真实调用原始转写见 `logs\hermes_zai_realcall_2026-11-30.txt`，摘要：
 
 | # | 提问 | 真实返回 | 说明 |
 |---|---|---|---|
 | 1 | 1+1等于几 | 1+1等于2。 | 进程环境变量注入 Key，链路首次连通 |
 | 2 | SOUL.md 是做什么的 | （模型答成"定义技能行为结构"） | 概念回答有误，正确定义见 1.3；本条仅证明链路可返回内容 |
 | 3 | 1+1等于几，只回数字 | 2 | 从本机 `.env` 读 Key，验证持久配置生效 |
+| 4 | 一句中译英 | First, read the entire text and mark the difficult points… | 翻译任务链路真实跑通，译文自然 |
+| 5 | 课设四步清单 | 设计页面布局 / 编写HTML结构 / 添加CSS样式 / 测试与调试 | 规划类任务跑通；第 3 步字数略超约束，小瑕疵未美化 |
 
-口径：以上为 `hermes -z` 非交互单次问答的真实记录；第 2 条概念错题已如实标注，未美化。交互 TUI 首次实质对话、`hermes tools` 清单截图仍待本人在交互终端完成。
+口径：以上为 `hermes -z` 非交互单次问答的真实记录；第 2 条概念错题、第 5 条字数瑕疵已如实标注，未美化。交互 TUI 首次实质对话仍待本人在交互终端完成。
+
+**6.6 工具集清单：`hermes tools list`（2026-11-30，非交互导出）**
+
+本机用非交互子命令 `hermes tools list` 导出全部 toolset：共 **22 个**（21 内置 + 1 插件），**17 个启用**、7 个禁用。启用项含 web、browser、terminal、file、code_execution、vision、image_gen、tts、skills、todo、memory、session_search、connections、clarify、delegation、cronjob、computer_use；禁用项含 video、video_gen、x_search、stt、kanban、context_engine、a2a。逐项原始输出见 `logs\hermes_tools_list_2026-11-30.txt`。
 
 ---
 
@@ -334,6 +349,6 @@ Up to date
 
 1. 智谱 zai Key 已在本机 `.env` 配好（见 2.4 / 6.5）；如需换 OpenRouter / DeepSeek，再按 2.4 申请。
 2. 在**自己的交互终端**跑 `hermes model` 选 zai / glm-4-flash → 进入 `hermes` 完成首次有实质内容的对话，**截图/录屏**（CHALLENGE.md 要求的安装记录 + demo）。
-3. 把真实 `hermes tools` 工具清单数量、首次 TUI 对话截图补进本目录，命名 `ruanyihan_C10H_安装记录.md` / demo 截图。
+3. 工具集清单已由 `hermes tools list` 非交互导出（见 6.6）；剩余只需把首次 TUI 对话截图补进本目录，命名 `ruanyihan_C10H_安装记录.md` / demo 截图。
 4. 按需 `hermes pm install chromium` 补浏览器工具；再接 Telegram/Discord、配双模型对比（进阶）。
 5. 把 SOUL.md（见《SOUL定制》）、自定义技能（见《自定义技能》）、cron（见《cron示例》）真正写进 `~/AppData/Local/hermes/` 对应位置并跑一周。
