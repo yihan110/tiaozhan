@@ -1,5 +1,9 @@
 name: tests
 
+# 注意：GitHub Actions 只识别仓库根目录 `.github/workflows/` 下的工作流，
+# 本子目录内的这份仅作模块内参考；真正被远端触发的是仓库根
+# `.github/workflows/tests.yml`（同一份配置，working-directory 指向本目录）。
+
 on:
   push:
     branches: [ main ]

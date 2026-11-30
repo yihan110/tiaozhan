@@ -38,7 +38,7 @@
 
 | # | 欠账 | 阻塞原因 | 解除条件 |
 |---|------|----------|----------|
-| 1 | 在当前环境复现本地推理：装 `llama-cpp-python`，或装 Ollama 服务接入已落地的 `ollama` 后端 | 2026-11-29 复测：PyPI/华为镜像均无 Windows 轮子；源码编译需 cmake + MSVC cl，本机均缺。2026-11-30 复测：本机未安装 Ollama、11434 端口不可达，Ollama 后端代码已写入但无服务可探测 | 装 Ollama 后 `doctor` 自动探测到 `127.0.0.1:11434` 并显示 `selected=ollama`；或装好 `llama-cpp-python` 后 `selected=llama_cpp` |
+| 1 | 在当前环境复现本地推理：装 `llama-cpp-python`，或装 Ollama 服务接入已落地的 `ollama` 后端 | 2026-11-29 复测：PyPI/华为镜像均无 Windows 轮子；源码编译需 cmake + MSVC cl，本机均缺。2026-11-30 复测：本机未安装 Ollama、11434 端口不可达，Ollama 后端代码已写入但无服务可探测。同日硬件核查：Ollama Windows 安装包约 1.95GB；`gemma4:e2b` 体量 4.6–7.5GB（128K 上下文）；本机 i5-13420H 纯 CPU、集显，总内存 23.7GB、当时可用仅约 5.7GB，跑 e2b 内存偏紧、推理偏慢 | 装 Ollama 后 `doctor` 自动探测到 `127.0.0.1:11434` 并显示 `selected=ollama`；或装好 `llama-cpp-python` 后 `selected=llama_cpp`。建议先关闭占用内存的后台程序释放可用内存，优先 `gemma4:e2b` 量化档 |
 | 2 | 交互式地图 HTML（西亚斯周边 ≥5 标记点）：静态骨架已落（`阮依涵_C4D_map.html`，6 点 Leaflet，可缩放/点击），但坐标为人工预置示例；本地模型生成的结构化地点数据尚未补上 | 模型后端不可用，稳定结构化输出未跑通 | 后端接通后由 `gen_map.py` 的模型钩子生成地点 JSON，重新渲染地图并在浏览器打开 |
 | 3 | 运行截图：模型名/版本、后端工具、设备信息、推理速度 tok/s | 依赖第 1 项跑通 | 截图入 `output_screenshots/` |
 | 4 | 换成题目指定的 Gemma 4 家族模型并记录对比 | 需下载适配本机内存的变体（本机 24GB 内存、集显，优先 `gemma4:e2b`，最慢可跑 `e4b`） | Ollama 后端默认标签已对齐 `gemma4:e2b`；跑通后标注型号、量化、设备、速度 |
