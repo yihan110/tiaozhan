@@ -1,10 +1,10 @@
 ﻿学生,拼音,专业,GitHub,挑战编号,挑战标题,提交时间,状态,完成度,缺失项,达到Level,备注
-阮依涵,ruanyihan,软件工程,ruanyihan-sias,C1A,AI 工具上手与 Prompt 基础,2026-10-14T20:57:00+08:00,complete,1.0,,3,文件齐全
-阮依涵,ruanyihan,软件工程,ruanyihan-sias,C4B,文章写作与排版,2026-09-28T09:01:00+08:00,complete,1.0,,2,文件齐全
-阮依涵,ruanyihan,软件工程,ruanyihan-sias,C2A,个人方案设计 Proposal,2026-10-03T18:01:00+08:00,partial,1.0,,3,文件齐全
-阮依涵,ruanyihan,软件工程,ruanyihan-sias,C4D,数据可视化作品,2026-10-08T13:51:00+08:00,missing,0.0,dashboard.html|AI日志.md|拿来说明.md,0,缺失：dashboard.html；缺失：AI日志.md；缺失：拿来说明.md
-阮依涵,ruanyihan,软件工程,ruanyihan-sias,C4C,作业自动求解与排版,2026-10-19T21:10:00+08:00,partial,0.25,skill.md|output.pdf|AI日志.md,1,缺失：skill.md；缺失：output.pdf；缺失：AI日志.md
-阮依涵,ruanyihan,软件工程,ruanyihan-sias,C6A,提交数据仪表盘,2026-09-25T10:22:00+08:00,partial,1.0,,3,文件齐全
+阮依涵,ruanyihan,软件工程,yihan110,C1A,AI 工具上手与 Prompt 基础,2026-10-14T20:57:00+08:00,complete,1.0,,3,文件齐全
+阮依涵,ruanyihan,软件工程,yihan110,C4B,文章写作与排版,2026-09-28T09:01:00+08:00,complete,1.0,,2,文件齐全
+阮依涵,ruanyihan,软件工程,yihan110,C2A,个人方案设计 Proposal,2026-10-03T18:01:00+08:00,partial,1.0,,3,文件齐全
+阮依涵,ruanyihan,软件工程,yihan110,C4D,数据可视化作品,2026-10-08T13:51:00+08:00,missing,0.0,dashboard.html|AI日志.md|拿来说明.md,0,缺失：dashboard.html；缺失：AI日志.md；缺失：拿来说明.md
+阮依涵,ruanyihan,软件工程,yihan110,C4C,作业自动求解与排版,2026-10-19T21:10:00+08:00,partial,0.25,skill.md|output.pdf|AI日志.md,1,缺失：skill.md；缺失：output.pdf；缺失：AI日志.md
+阮依涵,ruanyihan,软件工程,yihan110,C6A,提交数据仪表盘,2026-09-25T10:22:00+08:00,partial,1.0,,3,文件齐全
 李思远,lisiyuan,计算机科学,lsiyuan-2026,C6A,提交数据仪表盘,2026-10-07T12:45:00+08:00,complete,1.0,,3,文件齐全
 李思远,lisiyuan,计算机科学,lsiyuan-2026,C4B,文章写作与排版,2026-09-15T21:18:00+08:00,missing,0.0,article.html|AI日志.md,0,缺失：article.html；缺失：AI日志.md
 李思远,lisiyuan,计算机科学,lsiyuan-2026,C4D,数据可视化作品,2026-10-25T12:55:00+08:00,complete,1.0,,2,文件齐全

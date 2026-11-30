@@ -91,7 +91,7 @@ window.DASHBOARD_DATA = {
         "name": "阮依涵",
         "pinyin": "ruanyihan",
         "major": "软件工程",
-        "github": "ruanyihan-sias"
+        "github": "yihan110"
       },
       "challenge": "C1A",
       "challenge_title": "AI 工具上手与 Prompt 基础",
@@ -127,7 +127,7 @@ window.DASHBOARD_DATA = {
         "name": "阮依涵",
         "pinyin": "ruanyihan",
         "major": "软件工程",
-        "github": "ruanyihan-sias"
+        "github": "yihan110"
       },
       "challenge": "C4B",
       "challenge_title": "文章写作与排版",
@@ -157,7 +157,7 @@ window.DASHBOARD_DATA = {
         "name": "阮依涵",
         "pinyin": "ruanyihan",
         "major": "软件工程",
-        "github": "ruanyihan-sias"
+        "github": "yihan110"
       },
       "challenge": "C2A",
       "challenge_title": "个人方案设计 Proposal",
@@ -193,7 +193,7 @@ window.DASHBOARD_DATA = {
         "name": "阮依涵",
         "pinyin": "ruanyihan",
         "major": "软件工程",
-        "github": "ruanyihan-sias"
+        "github": "yihan110"
       },
       "challenge": "C4D",
       "challenge_title": "数据可视化作品",
@@ -233,7 +233,7 @@ window.DASHBOARD_DATA = {
         "name": "阮依涵",
         "pinyin": "ruanyihan",
         "major": "软件工程",
-        "github": "ruanyihan-sias"
+        "github": "yihan110"
       },
       "challenge": "C4C",
       "challenge_title": "作业自动求解与排版",
@@ -279,7 +279,7 @@ window.DASHBOARD_DATA = {
         "name": "阮依涵",
         "pinyin": "ruanyihan",
         "major": "软件工程",
-        "github": "ruanyihan-sias"
+        "github": "yihan110"
       },
       "challenge": "C6A",
       "challenge_title": "提交数据仪表盘",
