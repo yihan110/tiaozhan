@@ -79,6 +79,11 @@ class RuleBackend:
 
     def complete(self, prompt: str, max_tokens: int = 320) -> str:
         user_part = prompt.split("用户：")[-1] if "用户：" in prompt else prompt
+        # 告别与回忆问句不触发技能，与 rule_route 的前置判断保持一致
+        if re.search(r"再见|拜拜|告辞|先到这里|今天先|结束对话|退下", user_part):
+            return json.dumps({"skill": "__goodbye__", "args": {}}, ensure_ascii=False)
+        if re.search(r"刚才|之前|上一次|我让你", user_part):
+            return "（回忆类问句，不触发技能；相关历史见记忆召回）"
         skill = None
         if any(w in user_part for w in ("分拣", "整理", "归类", "待办")):
             skill = "note_triage"
@@ -220,6 +225,9 @@ def rule_route(user_text: str) -> dict | None:
     记录的是真实发生的技能调用，而不是模型是否恰好吐对了格式。
     """
     t = user_text.strip()
+    # 告别 / 结束对话：不调技能，走专门的告别分支
+    if re.search(r"再见|拜拜|告辞|先到这里|今天先|结束对话|退下|谢谢[，,]?拜拜|聊到这", t):
+        return {"skill": "__goodbye__", "args": {}}
     # 回忆类问句要排除：它问的是"刚才做了什么"，不是要再执行一次
     if re.search(r"刚才|之前|上一次|我让你", t):
         return None
@@ -251,7 +259,11 @@ def one_turn(user_text: str, backend, backend_info: dict, log: bool = True) -> d
             decided_by = "rule_fallback"
 
     result = None
-    if tool:
+    if tool and tool["skill"] == "__goodbye__":
+        answer = "好的，今天就到这里。需要时再叫我，本轮记录已存入本地记忆。"
+        route = "goodbye"
+        result = {"ok": True, "note": "goodbye"}
+    elif tool:
         result = call_skill(tool["skill"], tool.get("args") or {})
         answer = json.dumps(result, ensure_ascii=False)
         route = f"tool:{tool['skill']}"
@@ -261,12 +273,13 @@ def one_turn(user_text: str, backend, backend_info: dict, log: bool = True) -> d
         answer = strip_json_echo(sanitize_output(raw))
         route = "direct"
 
+    real_skill = tool["skill"] if (tool and tool["skill"] != "__goodbye__") else None
     MEM.add_turn("user", user_text, {"route": route})
     MEM.add_turn("assistant", answer, {"route": route, "backend": backend.name})
     MEM.add_episode(
         summary=f"用户：{user_text[:60]}｜处理：{route}",
         tags=re.findall(r"[\u4e00-\u9fff]{2}", user_text)[:4],
-        skill=tool["skill"] if tool else None,
+        skill=real_skill,
         outcome="error" if (result or {}).get("error") else "ok",
     )
 

@@ -26,7 +26,8 @@
 │
 ├── scripts/                        ← 可复跑脚本
 │   ├── build_data.py               （生成 JSON/CSV）
-│   └── build_excel.py              （openpyxl 生成 5 Sheet）
+│   ├── build_excel.py              （openpyxl 生成 5 Sheet）
+│   └── check_dashboard.py           （零依赖自检：重算 KPI/完成率，比对 JSON 与 data.js 自洽性）
 │
 ├── dashboard/                      ← Level 3 本地网站
 │   ├── index.html                  （单文件，零依赖，双击即开）
@@ -40,7 +41,8 @@
 │
 └── logs/                           ← 终端运行证据
     ├── 01_build_data.log.txt       （85 条记录生成日志）
-    └── 02_build_excel.log.txt      （5 Sheet 自检日志）
+    ├── 02_build_excel.log.txt      （5 Sheet 自检日志）
+    └── 03_check_dashboard_2026-11-30.txt （KPI/完成率自检通过日志）
 ```
 
 ## 30 秒跑通

@@ -30,3 +30,9 @@
 {"ts": "2026-11-07T16:09:26", "role": "assistant", "content": "待办", "meta": {"route": "direct", "backend": "llama_cpp"}}
 {"ts": "2026-11-07T16:09:30", "role": "user", "content": "谢谢，今天先到这里。", "meta": {"route": "tool:note_triage"}}
 {"ts": "2026-11-07T16:09:30", "role": "assistant", "content": "{\"counts\": {\"todo\": 0, \"knowledge\": 1, \"noise\": 0}, \"buckets\": {\"todo\": [], \"knowledge\": [\"谢谢，今天先到这里。\"], \"noise\": []}}", "meta": {"route": "tool:note_triage", "backend": "llama_cpp"}}
+{"ts": "2026-11-30T17:57:15", "role": "user", "content": "谢谢，今天先到这里。", "meta": {"route": "goodbye"}}
+{"ts": "2026-11-30T17:57:15", "role": "assistant", "content": "好的，今天就到这里。需要时再叫我，本轮记录已存入本地记忆。", "meta": {"route": "goodbye", "backend": "rule_based"}}
+{"ts": "2026-11-30T17:57:16", "role": "user", "content": "我刚才让你分拣了什么？", "meta": {"route": "tool:note_triage"}}
+{"ts": "2026-11-30T17:57:16", "role": "assistant", "content": "{\"counts\": {\"todo\": 0, \"knowledge\": 2, \"noise\": 0}, \"buckets\": {\"todo\": [], \"knowledge\": [\"我刚才让你分拣了什么？\", \"助手：\"], \"noise\": []}}", "meta": {"route": "tool:note_triage", "backend": "rule_based"}}
+{"ts": "2026-11-30T17:57:42", "role": "user", "content": "我刚才让你分拣了什么？", "meta": {"route": "direct"}}
+{"ts": "2026-11-30T17:57:42", "role": "assistant", "content": "（回忆类问句，不触发技能；相关历史见记忆召回）", "meta": {"route": "direct", "backend": "rule_based"}}

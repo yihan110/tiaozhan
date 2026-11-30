@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>阮依涵_C4D · 西亚斯周边交互式地图</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <style>
+    html, body { margin: 0; height: 100%; font-family: system-ui, "Microsoft YaHei", sans-serif; }
+    #map { height: 100%; }
+    .banner {
+      position: absolute; top: 12px; left: 50%; transform: translateX(-50%);
+      z-index: 1000; background: rgba(255,255,255,0.94); border: 1px solid #ddd;
+      border-radius: 10px; padding: 10px 14px; max-width: 86%; box-shadow: 0 2px 10px rgba(0,0,0,.15);
+      font-size: 13px; line-height: 1.5;
+    }
+    .banner h1 { font-size: 15px; margin: 0 0 4px; }
+    .banner .note { color: #666; }
+  </style>
+</head>
+<body>
+  <div class="banner">
+    <h1>郑州西亚斯学院（SIAS University）周边地点地图 · C4D</h1>
+    <div class="note">地点坐标为人工预置示例数据：当前本地模型后端不可用，待 Gemma 4 / Ollama 后端接通后由模型输出替换。 标记点 6 个，支持缩放与点击查看详情。</div>
+  </div>
+  <div id="map"></div>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script>
+    const locations = [{"name": "SIAS University", "name_zh": "郑州西亚斯学院（主校区）", "latitude": 34.4046, "longitude": 113.7356, "description": "郑州西亚斯学院数字技术产业学院所在地，本挑战的基准地点。"}, {"name": "SIAS Library", "name_zh": "西亚斯学院图书馆", "latitude": 34.406, "longitude": 113.734, "description": "校园内主要自习与借阅场所，示例坐标待校准。"}, {"name": "SIAS Stadium", "name_zh": "西亚斯学院体育场", "latitude": 34.402, "longitude": 113.737, "description": "校园体育活动与户外活动场地，示例坐标待校准。"}, {"name": "Xinzheng People's Hospital", "name_zh": "新郑市人民医院（邻近）", "latitude": 34.398, "longitude": 113.726, "description": "校区周边公共医疗节点，示例坐标待校准。"}, {"name": "Longhu Town Commercial Area", "name_zh": "龙湖镇商圈（邻近）", "latitude": 34.39, "longitude": 113.71, "description": "校区周边生活与餐饮集中区域，示例坐标待校准。"}, {"name": "Zhengzhou Xinzheng International Airport", "name_zh": "郑州新郑国际机场", "latitude": 34.5196, "longitude": 113.8409, "description": "区域对外交通枢纽，作为周边交通节点标注。"}];
+    const map = L.map('map').setView([34.4046, 113.7356], 14);
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      attribution: '&copy; OpenStreetMap contributors'
+    }).addTo(map);
+    locations.forEach(loc => {
+      const marker = L.marker([loc.latitude, loc.longitude]).addTo(map);
+      marker.bindPopup(
+        `<b>${loc.name_zh || loc.name}</b><br>` +
+        `<span style="color:#666">${loc.name || ''}</span><br>` +
+        `${loc.description || ''}<br>` +
+        `<span style="font-size:12px;color:#888">坐标：${loc.latitude}, ${loc.longitude}</span>`
+      );
+      marker.bindTooltip(loc.name_zh || loc.name);
+    });
+  </script>
+</body>
+</html>

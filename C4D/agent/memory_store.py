@@ -103,28 +103,53 @@ class MemoryStore:
         return bigrams | words
 
     def recall(self, query: str, k: int = 3) -> list[dict]:
-        """从 L2 事件里按关键词重叠 + 时间新旧打分取前 k 条。"""
+        """从 L2 事件与 L1 原始轮次里按关键词重叠 + 时间新旧打分取前 k 条。
+
+        补强点：此前只检索 L2 事件摘要；"刚才/之前做了什么"这类回忆问句，
+        原始信息在 L1 最近轮次里，因此这里合并两层，统一返回
+        {ts, summary, source, score} 结构。
+        """
         q = self._terms(query)
-        rows = self._read_jsonl(self.paths["L2_episodes"])
         scored = []
-        for idx, row in enumerate(rows):
+
+        for row in self._read_jsonl(self.paths["L2_episodes"]):
             r = self._terms(row.get("summary", ""))
             inter = len(q & r)
-            if inter == 0:
-                continue
-            recency = idx / max(len(rows), 1)      # 越新越高，0~1
-            scored.append((inter + recency, row))
-        scored.sort(key=lambda x: x[0], reverse=True)
-        return [row for _, row in scored[:k]]
+            if inter:
+                scored.append((inter, row.get("ts", ""), "L2", row.get("summary", "")))
+
+        for row in self._read_jsonl(self.paths["L1_raw"])[-20:]:
+            text = row.get("content", "")
+            r = self._terms(text)
+            inter = len(q & r)
+            if inter:
+                summary = f"{row.get('role', '')}：{text[:60]}"
+                scored.append((inter, row.get("ts", ""), "L1", summary))
+
+        scored.sort(key=lambda x: (x[0], x[1]), reverse=True)
+        return [
+            {"ts": ts, "summary": summary, "source": src, "score": inter}
+            for inter, ts, src, summary in scored[:k]
+        ]
 
     def identity(self) -> dict:
         with open(self.paths["L4_identity"], "r", encoding="utf-8") as f:
             return json.load(f)
 
     def stats(self) -> dict:
+        l1 = self._read_jsonl(self.paths["L1_raw"])
+        l2 = self._read_jsonl(self.paths["L2_episodes"])
+        l3 = self._read_jsonl(self.paths["L3_skills"])
+        skill_dist: dict[str, int] = {}
+        for row in l3:
+            s = row.get("skill", "unknown")
+            skill_dist[s] = skill_dist.get(s, 0) + 1
+        last_ts = max((r.get("ts", "") for r in l1), default=None)
         return {
-            "L1_raw_turns": len(self._read_jsonl(self.paths["L1_raw"])),
-            "L2_episodes": len(self._read_jsonl(self.paths["L2_episodes"])),
-            "L3_skill_usage": len(self._read_jsonl(self.paths["L3_skills"])),
+            "L1_raw_turns": len(l1),
+            "L2_episodes": len(l2),
+            "L3_skill_usage": len(l3),
             "L4_identity_keys": sorted(self.identity().keys()),
+            "skill_distribution": skill_dist,
+            "last_active": last_ts,
         }

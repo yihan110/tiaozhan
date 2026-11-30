@@ -45,6 +45,9 @@
   .close { float: right; cursor: pointer; font-size: 18px; color: #999; }
   .footer { font-size: 11px; color: #999; text-align: center; padding: 14px; }
   .note { background: #fff8e1; border-left: 3px solid #f9a825; padding: 8px 12px; font-size: 12px; margin-bottom: 14px; border-radius: 4px; }
+  .rate-row { display: grid; grid-template-columns: 60px 1fr 72px; gap: 10px; align-items: center; margin: 9px 0; font-size: 12px; }
+  .rate-bar { height: 14px; background: #eee; border-radius: 7px; overflow: hidden; }
+  .rate-fill { height: 100%; border-radius: 7px; background: linear-gradient(90deg, #2e75b6, #2e7d32); }
 </style>
 </head>
 <body>
@@ -66,6 +69,11 @@
   <div class="card">
     <h2>学生 × 挑战 热力图（点击单元格查看详情）</h2>
     <div class="heatmap" id="heatmap"></div>
+  </div>
+
+  <div class="card">
+    <h2>各挑战完成率（完整提交 / 该挑战记录数）</h2>
+    <div id="rate-bars"></div>
   </div>
 
   <div class="card">
@@ -136,6 +144,20 @@ students.forEach(s=>{
   });
   row.innerHTML = html;
   hm.appendChild(row);
+});
+
+// 各挑战完成率条形图（纯 CSS，离线可用）
+const rateBox = document.getElementById('rate-bars');
+const chRate = challenges.map(c => {
+  const rows = records.filter(r => r.challenge === c.id);
+  const done = rows.filter(r => r.status === 'complete').length;
+  return { id: c.id, total: rows.length, done, rate: rows.length ? done / rows.length : 0 };
+}).sort((a, b) => b.rate - a.rate);
+chRate.forEach(x => {
+  const row = document.createElement('div');
+  row.className = 'rate-row';
+  row.innerHTML = `<div>${x.id}</div><div class="rate-bar"><div class="rate-fill" style="width:${(x.rate * 100).toFixed(1)}%"></div></div><div>${x.done}/${x.total} · ${(x.rate * 100).toFixed(0)}%</div>`;
+  rateBox.appendChild(row);
 });
 
 // table

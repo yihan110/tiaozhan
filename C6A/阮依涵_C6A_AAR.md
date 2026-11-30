@@ -56,7 +56,7 @@
 | 改进点 | 具体做法 |
 |---|---|
 | 自动扫描真实文件夹 | 在 build_data.py 加 `scan_submission_folder(root)`：用 glob 匹配 `*_C*_*.md`，按文件名拆出学生/挑战/必填项，自动判断 present |
-| 加趋势图 | Excel"时间线"Sheet 已有按时间排序，下一步在仪表盘加"每日提交数"折线图 |
+| 加趋势图 | ✅ 已落地"各挑战完成率"纯 CSS 条形图（`dashboard/index.html`，离线可用）；"每日提交数"折线图仍待补，Excel"时间线"Sheet 已按时间排序留底 |
 | 加评审集成 | 把 C4A 评审标准做成 JSON，每条记录自动打分 1-5 星 |
 | 通知系统 | 每周一跑一次 build_data.py，自动生成"上周缺失项 Markdown"发群 |
 | 单元测试 | 给 build_data.py 加 pytest：断言 records 数 = 学生数 × 挑战数 × 覆盖率；断言 missing 条目数 > 0 |

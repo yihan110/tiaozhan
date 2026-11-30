@@ -1,0 +1,52 @@
+{
+  "_meta": {
+    "source": "manual_seed",
+    "note": "当前环境本地模型后端不可用（llama_cpp 绑定缺失、无 cmake/MSVC 工具链），以下地点坐标为人工预置的示例数据，用于先把交互式地图骨架跑通；待 Gemma 4 / Ollama 后端接通后，由模型结构化输出替换本文件，见 gen_map.py 中的 build_locations_from_model()。坐标为近似值，正式提交前需在地图服务上校准。",
+    "center": [34.4046, 113.7356],
+    "zoom": 14
+  },
+  "locations": [
+    {
+      "name": "SIAS University",
+      "name_zh": "郑州西亚斯学院（主校区）",
+      "latitude": 34.4046,
+      "longitude": 113.7356,
+      "description": "郑州西亚斯学院数字技术产业学院所在地，本挑战的基准地点。"
+    },
+    {
+      "name": "SIAS Library",
+      "name_zh": "西亚斯学院图书馆",
+      "latitude": 34.4060,
+      "longitude": 113.7340,
+      "description": "校园内主要自习与借阅场所，示例坐标待校准。"
+    },
+    {
+      "name": "SIAS Stadium",
+      "name_zh": "西亚斯学院体育场",
+      "latitude": 34.4020,
+      "longitude": 113.7370,
+      "description": "校园体育活动与户外活动场地，示例坐标待校准。"
+    },
+    {
+      "name": "Xinzheng People's Hospital",
+      "name_zh": "新郑市人民医院（邻近）",
+      "latitude": 34.3980,
+      "longitude": 113.7260,
+      "description": "校区周边公共医疗节点，示例坐标待校准。"
+    },
+    {
+      "name": "Longhu Town Commercial Area",
+      "name_zh": "龙湖镇商圈（邻近）",
+      "latitude": 34.3900,
+      "longitude": 113.7100,
+      "description": "校区周边生活与餐饮集中区域，示例坐标待校准。"
+    },
+    {
+      "name": "Zhengzhou Xinzheng International Airport",
+      "name_zh": "郑州新郑国际机场",
+      "latitude": 34.5196,
+      "longitude": 113.8409,
+      "description": "区域对外交通枢纽，作为周边交通节点标注。"
+    }
+  ]
+}

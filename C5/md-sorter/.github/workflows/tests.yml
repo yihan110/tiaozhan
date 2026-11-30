@@ -15,6 +15,10 @@ jobs:
       matrix:
         python-version: ["3.10", "3.11", "3.12"]
 
+    defaults:
+      run:
+        working-directory: C5/md-sorter
+
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -39,5 +43,5 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: coverage-${{ matrix.python-version }}
-          path: coverage.xml
+          path: C5/md-sorter/coverage.xml
           if-no-files-found: warn
