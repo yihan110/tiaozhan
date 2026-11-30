@@ -19,8 +19,10 @@ python -m venv .venv
 pip install llama-cpp-python --extra-index-url https://abetlen.github.io/llama-cpp-python/whl/cpu
 ```
 
-**方案 B：Ollama / LM Studio（更省事，后续可在 `detect_backend` 里加对应后端类）**
-- 安装 Ollama 后 `ollama run <模型>`，代码侧把后端换成请求 `http://localhost:11434/v1/chat/completions` 即可。
+**方案 B：Ollama（代码已接入 `ollama` 后端，更省事）**
+- 安装 Ollama 后拉取题目模型：`ollama pull gemma4:e2b`（本机 24GB 内存、集显，优先 E2B；内存富余可试 `gemma4:e4b`）。
+- 代码已在 `detect_backend` 探测 `http://127.0.0.1:11434`，走原生 `/api/generate`；`doctor` 探测到服务后自动选中 `selected=ollama`。默认模型标签由环境变量 `OLLAMA_MODEL` 覆盖，服务地址由 `OLLAMA_HOST` 覆盖。
+- LM Studio 走 OpenAI 兼容本地端口时，可仿照 `OllamaBackend` 再加一个后端类，统一 `complete(prompt)` 接口。
 
 ## 3. 运行
 

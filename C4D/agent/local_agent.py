@@ -17,6 +17,7 @@ import json
 import os
 import re
 import sys
+import urllib.request
 from datetime import datetime
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -73,6 +74,56 @@ class LocalLlamaBackend:
         return out["choices"][0]["text"].strip()
 
 
+def _probe_ollama() -> tuple[str, str] | None:
+    """探测本机 Ollama 服务是否在线。
+
+    题目指定 Gemma 4 家族（gemma4:e2b / e4b / 26b / 31b）；默认对齐最小的
+    gemma4:e2b（纯 CPU / 老设备可跑）。可通过环境变量覆盖：
+      OLLAMA_HOST   服务地址，默认 http://127.0.0.1:11434
+      OLLAMA_MODEL  模型标签，默认 gemma4:e2b
+    探测到已拉取模型列表时，优先选列表里的 gemma4 标签，避免硬拉未下载的模型。
+    """
+    host = os.environ.get("OLLAMA_HOST", "http://127.0.0.1:11434").rstrip("/")
+    want = os.environ.get("OLLAMA_MODEL", "gemma4:e2b")
+    try:
+        req = urllib.request.Request(f"{host}/api/tags", headers={"User-Agent": "c4d-agent"})
+        with urllib.request.urlopen(req, timeout=3) as resp:
+            tags = json.loads(resp.read().decode("utf-8"))
+        names = [m.get("name", "") for m in tags.get("models", []) if m.get("name")]
+        model = want
+        if names:
+            gemma = [n for n in names if n.startswith("gemma4")]
+            model = want if want in names else (gemma[0] if gemma else names[0])
+        return host, model
+    except Exception:
+        return None
+
+
+class OllamaBackend:
+    """Ollama 本地服务后端，走原生 /api/generate，纯标准库无第三方依赖。"""
+    name = "ollama"
+
+    def __init__(self, model: str, host: str):
+        self.model = model
+        self.host = host
+
+    def complete(self, prompt: str, max_tokens: int = 320) -> str:
+        payload = {
+            "model": self.model,
+            "prompt": prompt,
+            "stream": False,
+            "options": {"temperature": 0.2, "num_predict": max_tokens},
+        }
+        req = urllib.request.Request(
+            f"{self.host}/api/generate",
+            data=json.dumps(payload).encode("utf-8"),
+            headers={"Content-Type": "application/json", "User-Agent": "c4d-agent"},
+        )
+        with urllib.request.urlopen(req, timeout=120) as resp:
+            body = json.loads(resp.read().decode("utf-8"))
+        return (body.get("response") or "").strip()
+
+
 class RuleBackend:
     """兜底：没有模型时用关键词规则路由技能，保证程序可运行。"""
     name = "rule_based"
@@ -98,6 +149,8 @@ def detect_backend(verbose: bool = False) -> tuple[object | None, dict]:
     info: dict = {"candidates": []}
     gguf = _find_gguf()
     info["gguf_found"] = gguf
+
+    # 1) llama.cpp Python 绑定（本地 GGUF，纯 CPU）
     if gguf:
         info["candidates"].append("llama_cpp")
         try:
@@ -111,8 +164,29 @@ def detect_backend(verbose: bool = False) -> tuple[object | None, dict]:
             info["backend_error"] = f"{type(e).__name__}: {e}"
     else:
         info["backend_error"] = "no gguf model found under runtime/models"
+
+    # 2) Ollama 本地服务（题目推荐方式，对齐 Gemma 4 家族）
+    info["candidates"].append("ollama")
+    probe = _probe_ollama()
+    if probe:
+        host, model = probe
+        try:
+            be = OllamaBackend(model, host)
+            info["selected"] = "ollama"
+            info["ollama_model"] = model
+            info["ollama_host"] = host
+            info["ollama_error"] = None
+            if verbose:
+                print(f"[backend] ollama OK, model={model}")
+            return be, info
+        except Exception as e:
+            info["ollama_error"] = f"{type(e).__name__}: {e}"
+    else:
+        info["ollama_error"] = "ollama service unreachable on 127.0.0.1:11434"
+
     if verbose:
         print(f"[backend] llama_cpp unavailable: {info['backend_error']}")
+        print(f"[backend] ollama unavailable: {info['ollama_error']}")
         print("[backend] falling back to rule_based")
     info["selected"] = "rule_based"
     return RuleBackend(), info
@@ -286,7 +360,7 @@ def one_turn(user_text: str, backend, backend_info: dict, log: bool = True) -> d
     rec = {
         "ts": ts,
         "backend": backend.name,
-        "model": os.path.basename(backend_info.get("gguf_found") or "") or None,
+        "model": backend_info.get("ollama_model") or os.path.basename(backend_info.get("gguf_found") or "") or None,
         "user": user_text,
         "recalled": [r["summary"] for r in recalled],
         "raw_model_output": raw,

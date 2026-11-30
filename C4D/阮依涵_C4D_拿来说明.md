@@ -8,7 +8,7 @@
 
 2. **llama.cpp 本地推理思路**
    - 借鉴：CPU 纯本地加载 `.gguf`、`n_ctx`/线程数/`repeat_penalty`/stop 等推理参数的用法。
-   - 改动：封装成 `LocalLlamaBackend.complete(prompt)` 统一接口，上层不感知具体绑定；后端不可用即退规则后端。
+   - 改动：封装成统一 `complete(prompt)` 接口，`LocalLlamaBackend` / `OllamaBackend` / `RuleBackend` 都实现同一签名，上层不感知具体后端；逐级探测，任一后端不可用即回落，全部不可用退规则后端。
 
 3. **四层记忆（L1 原始 / L2 事件 / L3 技能 / L4 身份）的常见 Agent 设计**
    - 借鉴：分层长期记忆的概念。

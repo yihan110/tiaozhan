@@ -21,8 +21,8 @@
 
 ```
 local_agent.py（入口/CLI）
-  ├─ 后端层  LocalLlamaBackend(llama_cpp) / RuleBackend(规则兜底)
-  │            detect_backend() 探测可用后端并记录退化原因
+  ├─ 后端层  LocalLlamaBackend(llama_cpp) / OllamaBackend(ollama) / RuleBackend(规则兜底)
+  │            detect_backend() 逐级探测可用后端并记录退化原因
   ├─ 记忆层  MemoryStore：L1_raw 逐字记录 / L2_episodes 事件摘要
   │            / L3_skills 技能索引 / L4_identity 身份偏好
   ├─ 技能层  SKILLS 注册表：note_triage、study_card（纯 Python 函数）

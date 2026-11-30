@@ -36,3 +36,5 @@
 {"ts": "2026-11-30T17:57:16", "role": "assistant", "content": "{\"counts\": {\"todo\": 0, \"knowledge\": 2, \"noise\": 0}, \"buckets\": {\"todo\": [], \"knowledge\": [\"我刚才让你分拣了什么？\", \"助手：\"], \"noise\": []}}", "meta": {"route": "tool:note_triage", "backend": "rule_based"}}
 {"ts": "2026-11-30T17:57:42", "role": "user", "content": "我刚才让你分拣了什么？", "meta": {"route": "direct"}}
 {"ts": "2026-11-30T17:57:42", "role": "assistant", "content": "（回忆类问句，不触发技能；相关历史见记忆召回）", "meta": {"route": "direct", "backend": "rule_based"}}
+{"ts": "2026-11-30T18:33:38", "role": "user", "content": "帮我分拣一下今天的笔记：明天交 C4D demo", "meta": {"route": "tool:note_triage"}}
+{"ts": "2026-11-30T18:33:38", "role": "assistant", "content": "{\"counts\": {\"todo\": 1, \"knowledge\": 1, \"noise\": 0}, \"buckets\": {\"todo\": [\"帮我分拣一下今天的笔记：明天交 C4D demo\"], \"knowledge\": [\"助手：\"], \"noise\": []}}", "meta": {"route": "tool:note_triage", "backend": "rule_based"}}
