@@ -16,11 +16,12 @@
 | 编写本文档、调研官方文档、核实命令与机制 | ✅ **已真实完成** |
 | 安装 Hermes 本体（原生 Windows PowerShell 脚本） | ✅ **已真实完成**：v0.23.5 / pinned a428f5344f，Python 3.14.9，命令落 `%LOCALAPPDATA%\hermes\bin` |
 | `hermes --version` / `hermes doctor` 自检 | ✅ **已真实执行**：版本号正常输出；doctor 运行时、依赖、目录结构、内置工具集均 ✓，仅缺 API Key 类警告 |
-| 申请 OpenRouter / Nous Portal / DeepSeek 的 LLM API Key | ⏳ **需要用户本人注册并付费/领免费额度**（本机未代注册、未代填 Key） |
-| 交互终端跑 `hermes setup` → `hermes model` → 首次 CLI 对话 | ⏳ **需要用户本人在交互终端执行**；非交互管道无法运行 `hermes tools` / `hermes model` |
-| 截图/录屏安装过程、真实跑通对话 | ⏳ **需要用户配置 Key 后补截图**；未向任何模型发送真实请求，未编造模型回答 |
+| 接入 LLM Provider（本机已接智谱 zai / GLM） | ✅ **已真实完成**：Key 写入本机 `%LOCALAPPDATA%\hermes\.env` 的 `GLM_API_KEY` / `GLM_BASE_URL`（仅本机、未提交 git）；provider 用 `zai`，模型 `glm-4-flash`，端点 `https://open.bigmodel.cn/api/paas/v4` |
+| 非交互单次问答 `hermes -z` 真实调用 | ✅ **已真实跑通**：三条 zai 真实调用记录见 `logs\hermes_zai_realcall_2026-11-30.txt`，模型真实返回 |
+| 交互终端跑 `hermes setup` → `hermes model` → 首次 TUI 对话 | ⏳ **仍需用户本人在交互终端执行**；`hermes tools` / `hermes model` 为交互命令，非交互管道无法运行 |
+| 截图/录屏安装过程、交互 TUI 首次对话与工具清单 | ⏳ **需要用户在配置 Key 后补截图**；非交互 `hermes -z` 记录已留存，交互 TUI 截图未编造 |
 
-> ⚠️ 本文档**不伪造**模型对话与后台数据。第 6 节是本机真实执行记录；其余"预期输出"为依据官方文档与脚本行为写出的期望值。完整真实终端转写见 `logs\install_verify_2026-11-29.txt`。
+> ⚠️ 本文档**不伪造**模型对话与后台数据。第 6 节是本机真实执行记录；其余"预期输出"为依据官方文档与脚本行为写出的期望值。安装自检转写见 `logs\install_verify_2026-11-29.txt`，智谱 zai 真实调用转写见 `logs\hermes_zai_realcall_2026-11-30.txt`。
 
 ---
 
@@ -129,7 +130,13 @@ wsl
 2. 右上角 → Keys → Create Key，复制那串 `sk-or-v1-...`。
 3. OpenRouter 一个 Key 可调用 200+ 模型，有免费额度模型（如 `:free` 后缀的），学生起步零成本。
 4. （备选）Nous Portal：https://portal.nousresearch.com ，Hermes 原生兼容；OpenAI：https://platform.openai.com 。
-5. 把 Key 存好（不要提交进 git，不要写进本文档）。
+5. （本机已采用）智谱 GLM（zai provider，国内直连）：在 https://open.bigmodel.cn 申请 API Key，写入本机 `%LOCALAPPDATA%\hermes\.env`：
+   ```
+   GLM_API_KEY=<你的智谱 Key>
+   GLM_BASE_URL=https://open.bigmodel.cn/api/paas/v4
+   ```
+   单次调用用 `hermes -z "提问" --provider zai -m glm-4-flash --cli`；交互终端里 `hermes model` 选 zai / glm-4-flash 即可。
+6. 把 Key 存好（不要提交进 git，不要写进本文档；`.env` 已被主仓库 `.gitignore` 排除）。
 
 ---
 
@@ -231,8 +238,9 @@ hermes
 |---|---|
 | `hermes --version` | ✅ 已通过：v0.23.5 / Python 3.14.9（见 6.3） |
 | `hermes doctor` | ✅ 已通过：运行时/依赖/目录/内置工具集 ✓（见 6.4） |
+| `hermes -z "<提问>" --provider zai -m glm-4-flash --cli` | ✅ 已通过：非交互单次问答真实连通（见 `logs\hermes_zai_realcall_2026-11-30.txt`） |
 | `hermes tools` | ⏳ 需交互终端，待本人在终端截图工具清单 |
-| `hermes` 交互对话 | ⏳ 待配置 API Key 后跑通并截图 |
+| `hermes` 交互 TUI 对话 | ⏳ 待本人在交互终端跑通并截图 |
 
 补三个 Level 1 必答题的答案：
 1. 记忆存哪：HERMES_HOME 下 SQLite(+FTS5) 数据库 + MEMORY.md + USER.md。WSL/Linux 为 `~/.hermes/`，原生 Windows 为 `%LOCALAPPDATA%\hermes\`。
@@ -305,15 +313,27 @@ Up to date
 - 目录：✓ cron / sessions / logs / skills / memories 目录均在且 cron 可写。
 - 外部工具：✓ git、✓ ripgrep、✓ Node.js；⚠ Docker/Podman、⚠ Chromium 未装（可选）。
 - 内置工具：✓ browser、browser-use、catalog、clarify、code_execution、connections、cronjob、delegation、desktop_ui、file、memory、onboarding、project、session_search、skills、terminal、todo、tts、kanban、web search、web extract。
-- 待办（doctor 结论）：跑 `hermes setup` 配置缺失的 API Key 以解锁全工具；OpenRouter 未配置，DeepSeek 连通性 ✓。
-- 未能在非交互环境完成：`hermes tools` / `hermes model` 需交互终端，管道调用会报错；真实模型对话需配置 Key 后在交互界面进行，本次未发送真实请求、未编造回答。
+- 待办（doctor 当时结论，2026-11-29）：跑 `hermes setup` 配置缺失的 API Key 以解锁全工具；OpenRouter 未配置，DeepSeek 连通性 ✓。（2026-11-30 阶段 9 已补智谱 zai Key 并真实调用，见 6.5。）
+- 未能在非交互环境完成：`hermes tools` / `hermes model` 需交互终端，管道调用会报错。
+
+**6.5 智谱 GLM（zai）真实调用：`hermes -z` 非交互问答（2026-11-30）**
+
+本机在 Hermes 原生 `zai` provider 上接入智谱 GLM，端点 `https://open.bigmodel.cn/api/paas/v4`，模型 `glm-4-flash`；Key 存本机 `.env`（不入库）。三条真实调用原始转写见 `logs\hermes_zai_realcall_2026-11-30.txt`，摘要：
+
+| # | 提问 | 真实返回 | 说明 |
+|---|---|---|---|
+| 1 | 1+1等于几 | 1+1等于2。 | 进程环境变量注入 Key，链路首次连通 |
+| 2 | SOUL.md 是做什么的 | （模型答成"定义技能行为结构"） | 概念回答有误，正确定义见 1.3；本条仅证明链路可返回内容 |
+| 3 | 1+1等于几，只回数字 | 2 | 从本机 `.env` 读 Key，验证持久配置生效 |
+
+口径：以上为 `hermes -z` 非交互单次问答的真实记录；第 2 条概念错题已如实标注，未美化。交互 TUI 首次实质对话、`hermes tools` 清单截图仍待本人在交互终端完成。
 
 ---
 
 ## 7. 接下来需要你（阮依涵）在真实环境补的东西
 
-1. 按 2.4 申请一个 LLM API Key（OpenRouter / Nous Portal / DeepSeek 任选）。
-2. 在**自己的交互终端**跑 `hermes setup` → `hermes model` → 进入 `hermes` 完成首次有实质内容的对话，**截图/录屏**（CHALLENGE.md 要求的安装记录 + demo）。
-3. 把真实 `hermes tools` 工具清单数量、首次对话截图补进本目录，命名 `ruanyihan_C10H_安装记录.md` / demo 截图。
+1. 智谱 zai Key 已在本机 `.env` 配好（见 2.4 / 6.5）；如需换 OpenRouter / DeepSeek，再按 2.4 申请。
+2. 在**自己的交互终端**跑 `hermes model` 选 zai / glm-4-flash → 进入 `hermes` 完成首次有实质内容的对话，**截图/录屏**（CHALLENGE.md 要求的安装记录 + demo）。
+3. 把真实 `hermes tools` 工具清单数量、首次 TUI 对话截图补进本目录，命名 `ruanyihan_C10H_安装记录.md` / demo 截图。
 4. 按需 `hermes pm install chromium` 补浏览器工具；再接 Telegram/Discord、配双模型对比（进阶）。
 5. 把 SOUL.md（见《SOUL定制》）、自定义技能（见《自定义技能》）、cron（见《cron示例》）真正写进 `~/AppData/Local/hermes/` 对应位置并跑一周。

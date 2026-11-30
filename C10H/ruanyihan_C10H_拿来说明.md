@@ -20,7 +20,8 @@
 | 3 | https://hermes-agent.nousresearch.com/docs/zh-Hans/user-guide/features/personality | SOUL.md 的作用、路径、该写/不该写、内置 personality | 把默认通用人格，换成贴合我身份的 `~/.hermes/SOUL.md`（见《SOUL定制》），加了"不编造、不替我做系统级决定"的边界 |
 | 4 | https://hermes-agent.nousresearch.com/docs/zh-Hans/guides/work-with-skills | SKILL.md frontmatter 格式、目录结构、生效方式、与 memory 区别 | 照其规范手写了 `exam-ocr-cleanup` 技能（见《自定义技能》），把我长期的 OCR 保真规矩固化进去 |
 | 5 | 社区/文档关于内置 cron 的说明（hermesbible.com、官方"定时自动化"条目） | gateway daemon 每 60 秒 tick、任务跨重启存活、支持自然语言调度 | 据此写了《cron示例》：主推自然语言一句话 + 附 `分 时 日 月 周` 表达式速查，做四级每日提醒 |
-| 6 | https://openrouter.ai | LLM provider 选择（200+ 模型、有免费额度、一个 Key 通用） | 推荐自己用 OpenRouter 起步；写了申请 Key 的步骤（2.4 节） |
+| 6 | https://openrouter.ai | LLM provider 选择（200+ 模型、有免费额度、一个 Key 通用） | 作为备选 provider 记录；本机实际采用第 8 项智谱 zai |
+| 8 | https://open.bigmodel.cn | 智谱 GLM 开放平台（zai provider，国内直连，OpenAI 兼容端点） | 本机接入 zai / glm-4-flash，Key 写入本机 `.env`（GLM_API_KEY / GLM_BASE_URL），未入库 |
 | 7 | https://agentskills.io | 技能开放标准（保证我的自定义技能可移植、日后可发布） | 我的 SKILL.md 按该标准写，便于将来发布到 Skills Hub |
 
 ---
@@ -40,5 +41,6 @@
 ## 四、诚实标注：本机还没完成的部分
 
 - **已在本机真实完成**：仓库由官方安装脚本 clone 到 `%LOCALAPPDATA%\hermes\hermes-agent`，原生 Windows `install.ps1` 跑通，`hermes --version` 输出版本号，`hermes doctor` 运行时/依赖/目录/内置工具集自检通过（见《安装配置指南》6.3/6.4 与 `logs\install_verify_2026-11-29.txt`）。
-- **本机尚未完成**：没有配置任何 LLM API Key，因此**未连上真实模型、未发真实对话请求、未编造模型回答**；`hermes tools` / `hermes model` 需交互终端，也尚未在终端截图。
-- 剩余动作：本人注册并配置 Key → 交互终端跑 `hermes setup` → `hermes model` → 首次对话，补工具清单与对话截图；再把 SOUL/技能/cron 模板真正落地到 HERMES_HOME。
+- **本机已完成**：已配置智谱 zai Key（本机 `.env`，未入库），经 `hermes -z` 非交互单次问答真实连上 glm-4-flash 并留痕（见 `logs\hermes_zai_realcall_2026-11-30.txt`）；未编造模型回答，概念错题已如实标注。
+- **本机尚未完成**：`hermes tools` / `hermes model` 需交互终端，尚未在终端截图；交互 TUI 首次实质对话截图也待本人补。
+- 剩余动作：交互终端跑 `hermes model` 选 zai / glm-4-flash → 首次对话，补工具清单与对话截图；再把 SOUL/技能/cron 模板真正落地到 HERMES_HOME。

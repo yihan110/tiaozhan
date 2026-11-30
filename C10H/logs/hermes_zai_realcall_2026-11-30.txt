@@ -1,0 +1,40 @@
+C10H · Hermes 接入智谱 GLM（zai provider）真实调用记录
+日期：2026-11-30
+执行环境：Windows 原生，Hermes Agent v0.23.5 / Python 3.14.9
+Provider：zai（z.ai / ZhipuAI GLM）
+模型：glm-4-flash
+端点：https://open.bigmodel.cn/api/paas/v4（OpenAI 兼容）
+Key：存放于本机 %LOCALAPPDATA%\hermes\.env 的 GLM_API_KEY（仅本机，未提交 git；本日志不记录明文）
+
+======================================================================
+记录 1 · 进程环境变量注入（首次连通探测）
+命令（PowerShell）：
+  $env:GLM_API_KEY="<本机 .env>"
+  $env:GLM_BASE_URL="https://open.bigmodel.cn/api/paas/v4"
+  hermes -z "用一句话回答：1+1等于几" --provider zai -m glm-4-flash --cli
+真实返回：
+  1+1等于2。
+结果：HTTP 链路连通，模型真实应答。
+
+======================================================================
+记录 2 · 概念问答（链路连通，但概念回答有误，如实标注）
+命令：
+  hermes -z "用中文一句话回答：Hermes 里的 SOUL.md 是用来做什么的？" --provider zai -m glm-4-flash --cli
+真实返回：
+  Hermes 里的 SOUL.md 用于定义技能（skill）的行为和结构。
+口径说明：该条模型回答不准确。SOUL.md 的正确作用是 Agent 的身份/人格定义文件（系统提示词第 1 槽位），
+详见安装配置指南 1.3 节；本条仅用于证明 zai 链路可返回内容，不作为 SOUL.md 概念结论。
+
+======================================================================
+记录 3 · 从本机 .env 读取 Key（验证持久配置生效，未在命令行注入环境变量）
+命令：
+  hermes -z "1+1等于几？只回数字。" --provider zai -m glm-4-flash --cli
+真实返回：
+  2
+结果：.env 中 GLM_API_KEY / GLM_BASE_URL 被 Hermes 正常加载，非交互单次问答再次连通。
+
+======================================================================
+边界与未完成项（如实）
+- 以上均为 `hermes -z` 非交互单次问答；交互 TUI（`hermes`）首次有实质内容的对话、`hermes tools` 工具清单截图，
+  仍需本人在交互终端完成并截图留存。
+- 未伪造任何平台后台数据、未对截图去水印；模型概念错题已在本日志标注，未做美化。

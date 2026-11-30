@@ -16,13 +16,13 @@
 | [`C4D/`](C4D/) | C4D 本地大模型 Agent | 可插拔后端本地 Agent、四层记忆、2 个内置技能、真实推理日志（部分完成，阻塞项见总览） |
 | [`C5/`](C5/) | C5 GitHub Repository | md-sorter 工具、pytest 测试、CI 工作流、实跑截图 |
 | [`C5A/`](C5A/) | C5A GitHub 入门与仓库理解 | 仓库四问分析、命令实证、真实 commit 留档、截图 |
-| [`C6/`](C6/) | C6 Web Application | Flask 单页、4 场景模式、本地规则引擎、截图（demo 自动触发已修复复验） |
+| [`C6/`](C6/) | C6 Web Application | Flask 单页、4 场景模式、本地规则引擎、9 条 pytest、智谱 glm-4-flash 真实调用留痕、截图（demo 自动触发已修复复验） |
 | [`C6A/`](C6A/) | C6A 提交数据仪表盘 | 仪表盘 HTML、数据 csv/json、Excel 报表、4 张截图、AAR、AI 日志 |
-| [`C7/`](C7/) | C7 内容传播 | 2 篇长文、公众号/知乎/CSDN 三平台真实发布、后台截图、数据说明、AAR、AI 日志 |
+| [`C7/`](C7/) | C7 内容传播 | 2 篇长文、公众号/知乎/CSDN 三平台真实发布、后台截图 + 本地实拍配图、数据说明、选题池储备、AAR、AI 日志 |
 | [`C8/`](C8/) | C8 真实项目落地 | proposal、demo 脚本、运行记录、实跑截图、AAR、AI 日志 |
 | [`C9/`](C9/) | C9 自驱项目 | MVP 记忆卡片程序、6 份运行记录、截图、AAR、AI 日志 |
-| [`C10/`](C10/) | C10 Build Your Own Agent | 第二大脑文档包、7 个 Skill、14 条使用日志、架构说明、AAR、AI 日志 |
-| [`C10H/`](C10H/) | C10H 安装并驾驭 Hermes | 安装配置指南、SOUL/技能/cron 模板、AI 日志、AAR（环境阻塞，见总览） |
+| [`C10/`](C10/) | C10 Build Your Own Agent | 第二大脑文档包、7 个 Skill、14 条使用日志、轻量执行引擎原型与干跑/真实调用日志、架构说明、AAR、AI 日志 |
+| [`C10H/`](C10H/) | C10H 安装并驾驭 Hermes | 原生 Windows 安装指南、SOUL/技能/cron 模板、智谱 zai 非交互真实调用记录、AI 日志、AAR（交互 TUI 对话待本人补，见总览） |
 
 > C2G 参数高尔夫为独立仓库：https://github.com/yihan110/c2g-parameter-golf ，不在本仓库内重复跟踪。
 
