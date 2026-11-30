@@ -1,99 +1,67 @@
-# 文枢 AI · 大学生文书与竞赛材料助手
+# 学无止境 ENDLESS · AI 面试陪练官 —— Elite20 挑战 C6 Web Application
 
-> Elite20 挑战 C6 Web Application 提交包 —— 阮依涵（郑州西亚斯学院 · 软件工程）
+> 提交人：阮依涵（队长）｜团队成员：王琬涵｜指导教师：刘艺玲、商少茹
+> 院校：郑州西亚斯学院 数字技术产业学院（软件工程）
+> 仓库：https://github.com/yihan110/tiaozhan ｜本目录：`C6/xuewuzhijing/`
 
-一个打开浏览器就能用的 AI Web App：**输入一段简历经历 / 文书 / 竞赛草稿 / 长文档 → AI 诊断打分 → 给出结构化改写建议**。
-无需注册，无需登录，开箱即有「本地演示模式」；配置自己的 AI Key 后切换为真实大模型分析。
+## 一、产品一句话
 
----
+打开浏览器就能练的 **AI 陪练工具**：覆盖**求职面试 / 考研复试 / 考公申论 / 考研英语**四条练习线；不配 Key 时由本地规则引擎完整跑通一场，配置自己的大模型 Key 后，由模型驱动追问、五维评分与整场复盘。
 
-## 一、它解决什么问题
+## 二、核心链路（输入 → 处理 → 输出）
 
-大学生最常写又最写不好的四类文字：
+1. 选赛道（求职 / 复试 / 申论 / 英语）→ 选岗位或学科；
+2. 作答（文字 / 语音）→ 系统观察结构、量化证据、表达与节奏；
+3. 决策出题 / 追问（Agent 六步工作流，模型可选）；
+4. 五维评分 + 双引擎比对（规则分 ⟷ AI 分）；
+5. 输出复盘报告：逐题对照、失分点、重答建议、待攻克清单，可导出 Markdown / HTML。
 
-| 场景 | 痛点 | 本工具做什么 |
-|---|---|---|
-| 简历 / 经历 | 写得像流水账、没数据、没动词 | 四维打分 + 动词开头 / 量化数据建议 |
-| 文书 / 自我介绍 | 结构散、语气平、没说服力 | 结构 / 语气 / 说服力诊断 + 改写示范 |
-| 竞赛材料 | 草稿散乱、缺背景-动作-结果 | 自动抽出要点并重组为结构化条目 |
-| 长文档摘要 | 报告 / 会议记录太长不想读 | 一句话摘要 + 关键要点 + 关键词 |
+## 三、AI 在哪里（产品核心，不是点缀）
 
-## 二、AI 在哪里（核心功能，不是点缀）
+- **大模型集成**：一套 OpenAI 兼容客户端，通吃 DeepSeek / 智谱 GLM / 通义千问 / Kimi / 本地 Ollama；SSE 手写流式解析、超时 AbortController、六类错误分类。
+- **Agent 工作流**：规划 → 取材料（工具循环 ≤3 轮）→ 出题 → 观察 → 评分 → 复盘；每步在界面逐步上屏。
+- **工具调用**：五个 Function Calling 工具（`rag_retrieve` / `search_bank` / `read_context` / `score_answer` / `get_weak_history`）；另附一份 stdio MCP 服务 `mcp-server.js`，复用同一套引擎。
+- **本地 RAG**：中文单字 + 二元组切分，BM25 检索简历 / JD / 题库，检索依据上屏可追溯。
+- **安全与可控**：送模型前 PII 脱敏；输出 schema 校验与重复题拦截；模型不可用自动回落规则引擎，答题不中断。
 
-- 后端 `ai_service.py` 是 AI 调用层。
-- **真实模式**：调用 OpenAI 兼容接口（`/chat/completions`），支持 OpenAI / DeepSeek / 通义 / Moonshot / OpenRouter 等任何兼容端点。
-- **本地演示模式**（无 Key 时自动启用）：规则引擎做真实的文本分析——句子切分、中文关键词抽取、结构识别、四维加权打分、针对性建议。输出明确标注 `ai_mode = mock`，**不伪装成真实 AI**。
-- 前端结果卡片上会用徽章显示当前是「真实 AI」还是「本地演示」。
+## 四、技术与工程
 
-## 三、输入什么 / 输出什么
-
-- **输入**：一个模式选择 + 一段 ≤ 8000 字的中文文本（可选：在「高级」里临时填自己的 AI Key）。
-- **输出**：
-  - 综合分 + 四个维度分（长度 / 结构 / 简洁 / 行动数据）带进度条；
-  - 抽取到的关键词；
-  - 按模式定制的结构化 sections（打分卡 / 一句话摘要 / 关键要点等）；
-  - 针对性改写建议列表。
-
-## 四、怎么跑起来
-
-```powershell
-# 1. 进入 app 目录
-cd app
-
-# 2. 安装依赖
-python -m pip install -r requirements.txt
-
-# 3. （可选）配置真实 AI Key，不配置则进入本地演示模式
-$env:OPENAI_API_KEY = "sk-你的key"
-$env:OPENAI_BASE_URL = "https://api.openai.com/v1"   # 或其他兼容端点
-$env:OPENAI_MODEL = "gpt-4o-mini"
-
-# 4. 启动
-python app.py
-# 浏览器打开 http://127.0.0.1:5000
-```
+- **零依赖纯前端**：主程序单文件 HTML，不引 CDN、不引 npm 包、无构建步骤；另含 `mcp-server.js`（Node 零依赖，stdio JSON-RPC）。
+- **自动化测试**：Node 环境无第三方依赖，三套共 **407 项**用例，2026-11-30 在仓库副本复跑 **267 冒烟 + 39 专项 + 101 AI 层，全部通过 / 0 失败**，控制台记录见 `docs/xuewuzhijing_test_console_2026-11-30.txt`。
+- **双引擎设计**：离线引擎保证"打开就能用、断网也能跑"；AI 引擎是增量，两者不一致时把判断权交还给人。
 
 ## 五、目录结构
 
 ```
-挑战C6_阮依涵_提交包/
-├── app/                       # 完整可运行的 Flask 应用
-│   ├── app.py                 # Flask 入口（路由 + /api/analyze）
-│   ├── ai_service.py           # AI 调用层（真实 + 本地演示）
-│   ├── config.py               # 配置（全部走环境变量）
-│   ├── requirements.txt
-│   ├── .env.example
-│   ├── templates/index.html    # 单页 UI（Tailwind CDN，响应式）
-│   ├── AI_LOG.md               # 仓库内 AI 日志
-│   └── ATTRIBUTION.md          # 仓库内拿来说明
-├── screenshots/                # 本机真实运行截图
-│   ├── 01_home.png             # 首页
-│   └── 02_result.png          # 分析结果页
-│   └── 03_demo首页.png          # demo 步骤1：首页
-│   └── 04_demo输入.png          # demo 步骤2：粘贴简历
-│   └── 05_demo分析结果.png          # demo 步骤3：四维打分结果
+C6/
+├── README.md                          本文件
+├── 阮依涵_C6_app链接.md               访问地址与公网托管现状
+├── 阮依涵_C6_repo链接.md              源码仓库链接
+├── 阮依涵_C6_AI日志.md                开发全过程 AI 使用记录
+├── 阮依涵_C6_拿来说明.md              借鉴来源与技术取舍
+├── 阮依涵_C6_AAR.md                   复盘（目标对照 / 问题 / 改进 / 自评）
 ├── docs/
-│   ├── 部署说明.md             # Vercel / 本地分步指南
-│   ├── Demo录制说明.md
-│   └── 提交流程说明.md
-├── 阮依涵_C6_AI日志.md
-├── 阮依涵_C6_拿来说明.md
-├── 阮依涵_C6_AAR.md
-├── 阮依涵_C6_app链接.md        # 部署后由本人填 URL
-├── 阮依涵_C6_repo链接.md       # 推到 GitHub 后由本人填
-└── README.md（本文件）
+│   └── xuewuzhijing_test_console_2026-11-30.txt   407 项测试真实控制台记录
+├── xuewuzhijing/                      作品源码本体
+│   ├── 学无止境-AI面试陪练官.html      主程序（单文件）
+│   ├── mcp-server.js                  MCP 服务（stdio，复用同一引擎）
+│   ├── mcp.example.json               MCP 客户端配置样例
+│   ├── serve.ps1 / 启动-本地服务.bat   本地静态服务
+│   ├── .env.example / .gitignore
+│   ├── tests/                         smoke / feature / ai 三套测试
+│   └── docs/                          技术文档、评分对照、版本改造记录
+└── _legacy_wenshu/                    早期另一原型「文枢 AI」归档（不计入本次 C6 主交付）
 ```
 
-## 六、需要用户本人账号 / Key 才能完成的环节
+## 六、本机已验证
 
-1. **真实 AI 调用**：需要用户自己的 `OPENAI_API_KEY`（或兼容服务的 Key）。本包不附带任何 Key。
-2. **公网部署 URL**：需要用户自己的 Vercel / Netlify / GitHub 账号，按 `docs/部署说明.md` 操作。
-3. **GitHub repo**：需要用户自己的 GitHub 账号推送代码。
-4. **Demo 视频录制**：需要用户本人在本地录屏（步骤见 `docs/Demo录制说明.md`）。
+- 三套测试在仓库副本复跑全过（见上）。
+- 双击 HTML 或 `serve.ps1` 起本地服务可进入工作台；语音识别依赖浏览器 Web Speech API。
+- 详细运行方式、AI 配置与边界见 `xuewuzhijing/README.md` 与 `xuewuzhijing/docs/`。
 
-## 七、本机已验证
+## 七、诚实边界（未做到的部分，见 AAR）
 
-- `python app.py` 启动成功，监听 127.0.0.1:5000（端口可用环境变量 `PORT` 覆盖）。
-- `GET /api/health` 返回 `{"ok":true,"real_ai_configured":false,...}`。
-- `POST /api/analyze`（mode=resume，一段真实简历文本）返回 `ai_mode=mock, overall=63~77`，三个 sections 完整。
-- 用 Edge headless 真实打开页面并截图（见 `screenshots/`），首页与结果页均渲染正常。
+- **公网托管**：当前可本地运行；公网静态托管尚未开通，开通步骤与开通后的 URL 规则见 `阮依涵_C6_app链接.md`。
+- **真实用户反馈闭环**：尚未在群内分享并回收试用人数 / 停留 / 回访数据。
+- **后端与持久化**：无独立后端，练习记录存浏览器 localStorage，刷新不跨设备；无目标模板库。
+- **demo 视频**：现有录屏约 7 分钟，超出 C6 建议的 30–60 秒，需裁剪后作为 `阮依涵_C6_demo.mp4`。

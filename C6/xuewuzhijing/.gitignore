@@ -1,0 +1,17 @@
+# 密钥与环境变量
+.env
+.env.local
+*.key
+
+# 本地产物
+node_modules/
+*.log
+.DS_Store
+Thumbs.db
+dist/
+build/
+
+# 编辑器
+.vscode/
+.idea/
+*.swp

@@ -1,0 +1,11 @@
+{
+  "_说明": "把下面的绝对路径改成你本机的实际路径，然后粘到 MCP 客户端的配置里（Claude Desktop / Cline / Cursor 等）。无需 npm install。",
+  "mcpServers": {
+    "kaikou": {
+      "command": "node",
+      "args": [
+        "C:/Users/your-name/kaikou/mcp-server.js"
+      ]
+    }
+  }
+}
