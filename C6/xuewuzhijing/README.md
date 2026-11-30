@@ -252,6 +252,14 @@ echo '{"jsonrpc":"2.0","id":1,"method":"tools/list"}' | node mcp-server.js
 
 ## 四、运行方式
 
+### 方式零：公网在线访问（GitHub Pages，免登录）
+
+```
+https://yihan110.github.io/tiaozhan/C6/xuewuzhijing/%E5%AD%A6%E6%97%A0%E6%AD%A2%E5%A2%83-AI%E9%9D%A2%E8%AF%95%E9%99%AA%E7%BB%83%E5%AE%98.html
+```
+
+2026-11-30 构建完成并实测 HTTP 200；无需注册即可体验离线规则引擎完整流程。
+
 ### 方式一：双击打开（推荐，零依赖）
 
 ```

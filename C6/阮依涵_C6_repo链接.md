@@ -5,7 +5,10 @@
 ```
 GitHub 仓库：https://github.com/yihan110/tiaozhan
 作品目录：  https://github.com/yihan110/tiaozhan/tree/main/C6/xuewuzhijing
+公网站点：  https://yihan110.github.io/tiaozhan/C6/xuewuzhijing/%E5%AD%A6%E6%97%A0%E6%AD%A2%E5%A2%83-AI%E9%9D%A2%E8%AF%95%E9%99%AA%E7%BB%83%E5%AE%98.html
 ```
+
+> 站点由 GitHub Pages 以 main 分支 / 根目录静态托管，2026-11-30 构建完成并实测可公开访问。
 
 ## 目录内容
 

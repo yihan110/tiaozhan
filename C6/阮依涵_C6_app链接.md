@@ -9,20 +9,21 @@
 
 ## 访问方式
 
+### 公网地址（已上线，2026-11-30 实测可公开访问）
+
+GitHub Pages 静态托管，免登录、无需注册即可体验核心功能：
+
+- 编码后可直接点击的链接：
+  https://yihan110.github.io/tiaozhan/C6/xuewuzhijing/%E5%AD%A6%E6%97%A0%E6%AD%A2%E5%A2%83-AI%E9%9D%A2%E8%AF%95%E9%99%AA%E7%BB%83%E5%AE%98.html
+- 原始路径（浏览器会自动编码中文文件名）：
+  `https://yihan110.github.io/tiaozhan/C6/xuewuzhijing/学无止境-AI面试陪练官.html`
+
+> 实测记录：2026-11-30 经 GitHub Pages 构建完成（status=built），上述主程序 URL 返回 HTTP 200，页面标题「学无止境 ENDLESS · AI 面试陪练官」；站点根目录 `https://yihan110.github.io/tiaozhan/` 未放置 index 页，入口即上面的主程序子路径。
+
 ### 本地运行（已验证）
 
 - 方式一：双击 `xuewuzhijing/学无止境-AI面试陪练官.html`，浏览器直接打开。
 - 方式二（语音识别更稳）：运行 `xuewuzhijing/serve.ps1` 或双击 `启动-本地服务.bat`，访问 `http://localhost:8080/`。
-
-### 公网托管（待开通，尚未产生真实公网 URL）
-
-本作品是零依赖纯静态站点，可直接用 GitHub Pages 托管。仓库已是公开仓库 `yihan110/tiaozhan`，在仓库 **Settings → Pages → Source 选 main 分支 / root 目录** 开启后，主程序可通过以下规则访问（路径含中文文件名，浏览器会自动编码）：
-
-```
-https://yihan110.github.io/tiaozhan/C6/xuewuzhijing/学无止境-AI面试陪练官.html
-```
-
-> ⚠️ 说明：截至 2026-11-30，Pages 尚未在仓库 Settings 开启，**上面是开通后的 URL 规则，不是已生效的公网地址**；开通并确认可公开访问后，把实测可打开的链接回填到本文件。也可改用 Vercel / Netlify 拖拽静态文件托管。
 
 ## 安全口径
 
@@ -31,6 +32,7 @@ https://yihan110.github.io/tiaozhan/C6/xuewuzhijing/学无止境-AI面试陪练�
 
 ## 当前本机验证状态
 
-- 主程序单文件 HTML 可直接打开；本地静态服务 `localhost:8080` 可起。
+- 公网主程序 URL 已上线并实测 200；本地静态服务 `localhost:8080` 可起。
 - 三套自动化测试 407 项全过，记录见 `docs/xuewuzhijing_test_console_2026-11-30.txt`。
-- 浏览器端完整页面实拍与 30–60 秒 demo 视频待补（见 AAR 缺口清单）。
+- Demo 视频：`阮依涵_C6_demo.mp4`，45.0 秒，H.264 + AAC 双声道，960×576，演示工作台入口 → 作答对话 → 能力雷达诊断链路。
+- 浏览器配 Key 真实调用截图、群内真实试用反馈待补（见 AAR 缺口清单）。
