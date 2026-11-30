@@ -93,7 +93,7 @@ python app.py
 
 ## 七、本机已验证
 
-- `python app.py` 启动成功，监听 127.0.0.1:5050。
+- `python app.py` 启动成功，监听 127.0.0.1:5000（端口可用环境变量 `PORT` 覆盖）。
 - `GET /api/health` 返回 `{"ok":true,"real_ai_configured":false,...}`。
 - `POST /api/analyze`（mode=resume，一段真实简历文本）返回 `ai_mode=mock, overall=63~77`，三个 sections 完整。
 - 用 Edge headless 真实打开页面并截图（见 `screenshots/`），首页与结果页均渲染正常。
