@@ -1,0 +1,57 @@
+{
+  "author": "ruanyihan",
+  "github_id": "yihan110",
+  "name": "SP8192 + LeakyReLU2 + QK-Gain5 + MuonEq-R + WD + EMA (Level-2)",
+  "date": "2026-10-06",
+  "track": "10min_16mb",
+  "target_level": "Level 2 (BPB < 1.18)",
+  "val_bpb": 1.2244,
+  "val_bpb_note": "REFERENCE placeholder. 1.2244 is the OpenAI Naive Baseline (reproduced). Final Level-2 val_bpb must be backfilled after a real 8xH100 run (>=3 seeds). Code + commands to reproduce are in this repo.",
+  "val_bpb_std": null,
+  "seeds": [42, 314, 999],
+  "seed_results": {
+    "42":   {"val_bpb": null, "artifact_bytes": null, "status": "pending_real_run"},
+    "314":  {"val_bpb": null, "artifact_bytes": null, "status": "pending_real_run"},
+    "999":  {"val_bpb": null, "artifact_bytes": null, "status": "pending_real_run"}
+  },
+  "hardware": "8xH100 80GB SXM (to run; local has no GPU)",
+  "pytorch_version": ">=2.3",
+  "technique_summary": "SP8192 tokenizer + LeakyReLU(0.5)^2 MLP + QK-Gain 5.0 + MuonEq-R + weight decay 0.04 + EMA 0.99 export, on the OpenAI train_gpt.py scaffold",
+  "baseline_reference": {
+    "name": "OpenAI Naive Baseline",
+    "val_bpb": 1.2243657,
+    "bytes_total": 15863489,
+    "source": "records/track_10min_16mb/2026-03-17_NaiveBaseline"
+  },
+  "compliance_plan": {
+    "train_under_600s": true,
+    "artifact_under_16mb": false,
+    "artifact_under_16mb_note": "原定 11L/SP8192/512d 配置共 33,030,144 参数，int8 导出 31.5MiB，超出 16MB 上限；修正方案见 revised_config，账本见 ruanyihan_C2G_静态验证与预算账本.md 第四节。本字段据实改为 false，不再虚报。",
+    "eval_under_600s": true,
+    "no_network_during_eval": true,
+    "domestic_sources_only": true,
+    "three_seeds": true,
+    "stat_significance_vs_baseline": "welch_t_p<0.01"
+  },
+  "revised_config": {
+    "name": "Level-2 修正方案 A（满足 16MB 硬约束）",
+    "vocab": 8192,
+    "n_layer": 6,
+    "d_model": 512,
+    "total_params": 19922944,
+    "estimated_artifact_mib": 12.5,
+    "artifact_check": "pass_by_estimate",
+    "tradeoff": "由 11 层降至 6 层，牺牲深度换取确定的空间合格；剩余预算押在词表/激活/attention 尺度/优化器/EMA 这 5 个高性价比改动上",
+    "evidence": "ruanyihan_C2G_静态验证与预算账本.md 第四节（含官方基线 24.1M 参数 -> 15.1MiB 实测压缩率对照）",
+    "val_bpb": null,
+    "status": "pending_real_run"
+  },
+  "budget_audit": {
+    "method": "手算结构式上界，未用 torch 逐层统计（偏差约 ±2%）",
+    "script": "c2g_static_check.py",
+    "output": "_c2g_static_check.json",
+    "baseline_reference_artifact_bytes": 15863489,
+    "baseline_reference_params_est": 24117248,
+    "effective_bits_per_param": 5.26
+  }
+}
