@@ -153,6 +153,47 @@ git -C neoskills diff main..ruanyihan/readme-note --stat
 
 ---
 
+## 8.5 Push 闭环：把分支推到远程并在网页核对
+
+> 本节是 2026-11-29 补的流程闭环。截至目前，本地提交做到 `5294a81`，
+> 分支内容已通过本人 fork 出现在 PR #1；**命令行亲手 `git push` 这一步的终端记录待本人补拍**，
+> 这里先把两种场景的命令序列和判断写清，不伪造一张 push 成功截图。
+
+**场景 A：推到自己的仓库（有写权限）**
+
+```bash
+git remote -v                       # 先确认 origin 指向本人仓库（用户名 yihan110）
+git push -u origin ruanyihan/readme-note
+git log --oneline -n 3              # 本地确认 HEAD 落在该分支
+# 再到网页本人 fork 副本的 Branches / Pull requests 页面，核对该分支与 diff 可见
+```
+
+- `-u` 把本地分支和远程分支绑定，之后直接 `git push` 即可。
+- 网页核对点：分支存在、`5294a81` 在分支顶端、diff 只含自己那 1 个文件 13 行新增。
+
+**场景 B：想推到他人上游仓库（无写权限）**
+
+```bash
+git remote -v                       # origin 若是 neolaf2/neoskills（上游），push 会被拒
+git push origin ruanyihan/readme-note
+# 预期：403 / 无写权限报错；这是权限模型，不是配置错误
+```
+
+正确路径：先 Fork 到本人账号 → 把本人 fork 加为第二个 remote（或直接以 fork 为 origin）→
+推自己的 fork → 再从 fork 向上游开 PR。本次 C5A 走的就是这条路径，PR #1 即由此产生。
+
+**当前真实状态**
+
+| 步骤 | 状态 |
+|---|---|
+| 本地分支 + commit `5294a81` | ✅ 已完成，diff 证据见 §7 |
+| Fork 到本人账号 | ✅ 已完成，截图 `03_fork成功.png` |
+| 分支推到本人 fork / 开 PR | ✅ PR #1 已开启（Open），截图 `06_PR页面.png` |
+| 命令行 `git push -u origin <branch>` 亲手执行记录 | ⏳ 待本人在已登录终端补一条命令与输出截图 |
+| PR 被上游合并 | ⏳ 等待上游评审，不由本人或 AI 决定 |
+
+---
+
 ## 9. 这次真正学到的三件事
 
 1. **`exit 0` 才算做过。** 之前我写「已 clone」，其实是「我知道 clone 命令怎么写」。直到终端返回 `exit 0` 并且 `ls-files` 吐出 130 条真实路径，我才第一次确定仓库长什么样。命令跑通之前的一切描述都是想象。

@@ -5,6 +5,15 @@
 未配置时，应用自动进入「本地演示模式」（规则引擎），界面会明确标注。
 """
 import os
+from pathlib import Path
+
+# 可选：从同目录 .env 读取本地配置；未安装 python-dotenv 或无 .env 时回退环境变量，不报错。
+# .env 已在仓库根 .gitignore 中排除，不会把真实 Key 提交到公开仓库。
+try:
+    from dotenv import load_dotenv
+    load_dotenv(Path(__file__).resolve().parent / ".env")
+except Exception:
+    pass
 
 
 class Config:

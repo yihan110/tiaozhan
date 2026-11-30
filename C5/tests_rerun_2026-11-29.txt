@@ -1,0 +1,45 @@
+============================= test session starts =============================
+platform win32 -- Python 3.13.7, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\lucky\Desktop\01python\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\lucky\Desktop\Desktop\挑战\C5\md-sorter
+plugins: cov-7.1.0, anyio-4.14.2
+collecting ... collected 13 items
+
+tests/test_classifier.py::test_classify_ai_tag PASSED                    [  7%]
+tests/test_classifier.py::test_classify_course_by_title PASSED           [ 15%]
+tests/test_classifier.py::test_classify_default_bucket PASSED            [ 23%]
+tests/test_classifier.py::test_classify_tag_overrides_title PASSED       [ 30%]
+tests/test_cli.py::test_cli_end_to_end PASSED                            [ 38%]
+tests/test_cli.py::test_cli_bad_input_dir PASSED                         [ 46%]
+tests/test_parser.py::test_parse_extracts_h1 PASSED                      [ 53%]
+tests/test_parser.py::test_parse_fallback_to_stem_when_no_h1 PASSED      [ 61%]
+tests/test_parser.py::test_parse_extracts_inline_tags PASSED             [ 69%]
+tests/test_parser.py::test_parse_handles_garbage_file PASSED             [ 76%]
+tests/test_scanner.py::test_scan_finds_md_files PASSED                   [ 84%]
+tests/test_scanner.py::test_scan_skips_hidden_and_venv PASSED            [ 92%]
+tests/test_scanner.py::test_scan_missing_dir_raises PASSED               [100%]
+
+============================== warnings summary ===============================
+..\..\..\..\01python\Lib\site-packages\anyio\pytest_plugin.py:14
+  C:\Users\lucky\Desktop\01python\Lib\site-packages\anyio\pytest_plugin.py:14: PytestRemovedIn10Warning: _pytest.python.CallSpec2 has been renamed to CallSpec.
+  The CallSpec2 alias will be removed in pytest 10.
+  Update imports to use CallSpec instead.
+  See https://docs.pytest.org/en/stable/deprecations.html#callspec2-renamed
+    from _pytest.python import CallSpec2
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=============================== tests coverage ================================
+_______________ coverage: platform win32, python 3.13.7-final-0 _______________
+
+Name                          Stmts   Miss  Cover   Missing
+-----------------------------------------------------------
+src\md_sorter\__init__.py         6      0   100%
+src\md_sorter\__main__.py         2      2     0%   3-5
+src\md_sorter\classifier.py      17      0   100%
+src\md_sorter\cli.py             52      2    96%   54-55
+src\md_sorter\indexer.py         42      0   100%
+src\md_sorter\parser.py          27      0   100%
+src\md_sorter\scanner.py         23      1    96%   43
+-----------------------------------------------------------
+TOTAL                           169      5    97%
+======================== 13 passed, 1 warning in 1.97s ========================

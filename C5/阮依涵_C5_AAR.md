@@ -75,6 +75,13 @@ C:\...\sandbox_runtime\...\python.exe: No module named pytest
    我加了 `tests: 13 passed` 和 `python: 3.10+` 这种 shields.io 风格的徽章文本，但没有真的接 GitHub Actions 让它自动更新。
    这是"看起来像那么回事"的装饰，**不是真徽章**。如果有人较真，把它当 markdown 文本看就行。
 
+> **2026-11-29 现状更新（订正本节三条旧结论）**：
+> - 第 1 条"没真正 push"：仓库已推送公开，地址见《repo 链接说明》。
+> - 第 2 条"没做 GitHub Actions CI"：`.github/workflows/tests.yml` 已入库（pytest + 覆盖率，三版本矩阵）；
+>   远端 Actions 绿勾需推送后触发产生，本机不伪造远端运行截图。
+> - 第 4 条"徽章是假的"：现状以《测试覆盖率与 CI 证据》《复跑补充 2026-11-29》为准——13 passed、覆盖率 97% 为本地实跑值；
+>   静态徽章文本仍不等同于 CI 自动更新状态。
+
 ---
 
 ## 四、下一步改进方案（如果重做 / 迭代 v0.2）
