@@ -123,7 +123,7 @@ BPB（bits per byte）最容易出错的地方是**自然对数与以2为底的�
 | BPB 口径正确 | 同上，看 `bpb_math_selfcheck` 段；解析解已在脚本内硬编码比对 |
 | 参数量 33.0M | 同上，看 `param_budget` 段；表内每项都能手算复核 |
 | 基线实测 15.1MiB | `logs/baseline_reference_train.log`（32,869 B，449 行）内真实训练日志 |
-| 包内资产 | 同上，看 `assets` 段：**75 个文件 / 235,960 字节** |
+| 包内资产 | 同上，看 `assets` 段：2026-11-30 复跑 `c2g_static_check.py` 统计当前目录 **22 个文件 / 158,968 字节**（不含脚本产物自身）；早期打包快照口径曾记 75 文件 / 235,960 字节，两者统计范围不同，以脚本当次输出 `_c2g_static_check.json` 为准 |
 
 脚本产物同时落盘为 `_c2g_static_check.json`，可逐字段追溯。
 
