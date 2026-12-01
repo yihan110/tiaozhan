@@ -45,11 +45,23 @@
     └── 03_check_dashboard_2026-11-30.txt （KPI/完成率自检通过日志）
 ```
 
+## 数据来源（Level 2：真实数据）
+
+页面读取 `dashboard/data.js`，该文件由 **真实提交记录** `data/submissions.csv`（85 条）生成：
+
+```powershell
+cd scripts
+python import_real_csv.py      # CSV -> dashboard/data.js（is_mock_data=false）
+start ..\dashboard\index.html
+```
+
+`scripts/build_data.py` 保留为演示用模拟数据生成器，不参与交付数据链路。
+
 ## 30 秒跑通
 
 ```powershell
 cd 挑战C6A_阮依涵_提交包\scripts
-python build_data.py
+python import_real_csv.py
 python build_excel.py
 start ..\dashboard\index.html
 ```

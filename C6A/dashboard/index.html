@@ -53,17 +53,23 @@
 <body>
 <header>
   <h1>📊 Elite 20 提交数据仪表盘</h1>
-  <div class="sub">C6A ｜ 数据更新于 <span id="gen-at"></span> ｜ 模拟数据（脚本与流程可一键切换真实数据）</div>
+  <div class="sub">C6A ｜ 数据更新于 <span id="gen-at"></span> ｜ 数据来源：<span id="src-file">data/submissions.csv</span>（真实提交记录）</div>
 </header>
 
 <div class="container">
-  <div class="note">⚠️ 当前展示为<b>模拟数据</b>（is_mock_data=true）。替换 <code>data/submissions.json</code> 后刷新页面即可接入真实提交数据，无需改代码。</div>
+  <div class="note" id="data-note">数据来源为<b>真实提交记录</b>（<code>data/submissions.csv</code>），由 <code>scripts/import_real_csv.py</code> 生成 <code>dashboard/data.js</code>（is_mock_data=false）。替换 CSV 后重跑脚本即可刷新，无需改页面代码。</div>
 
   <div class="kpi-row">
     <div class="kpi"><div class="num" id="kpi-students">-</div><div class="label">学生数</div></div>
     <div class="kpi green"><div class="num" id="kpi-complete">-</div><div class="label">完整提交</div></div>
     <div class="kpi yellow"><div class="num" id="kpi-partial">-</div><div class="label">部分提交</div></div>
     <div class="kpi red"><div class="num" id="kpi-missing">-</div><div class="label">缺失/未交</div></div>
+  </div>
+
+  <div class="card">
+    <h2>提交量趋势（按自然周，来自真实 submitted_at）</h2>
+    <div id="trend" class="trend"></div>
+    <div class="trend-legend"><span class="lg complete"></span>完整 <span class="lg partial"></span>部分 <span class="lg missing"></span>缺失</div>
   </div>
 
   <div class="card">
@@ -105,7 +111,61 @@
 
 <div class="footer">C6A 提交数据仪表盘 ｜ 阮依涵 ｜ 郑州西亚斯学院 软件工程 ｜ 静态 HTML+JS，零依赖，浏览器直接打开</div>
 
+<style>
+  .trend { display: flex; flex-direction: column; gap: 10px; padding: 4px 0; }
+  .trow { display: grid; grid-template-columns: 92px 1fr 40px; gap: 10px; align-items: center; font-size: 12px; color: #555; }
+  .tbar { display: flex; height: 18px; border-radius: 9px; overflow: hidden; background: #f1f1f1; }
+  .tbar i { display: block; height: 100%; }
+  .s-complete { background: #2e7d32; }
+  .s-partial { background: #f0ad4e; }
+  .s-missing { background: #d9534f; }
+  .tnum { text-align: right; font-variant-numeric: tabular-nums; color: #333; }
+  .trend-legend { margin-top: 10px; font-size: 12px; color: #666; }
+  .trend-legend .lg { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin: 0 5px 0 12px; vertical-align: -2px; }
+  .trend-legend .lg.complete { background: #2e7d32; }
+  .trend-legend .lg.partial { background: #f0ad4e; }
+  .trend-legend .lg.missing { background: #d9534f; }
+</style>
 <script src="data.js"></script>
+<script>
+(function(){
+  const D = window.DASHBOARD_DATA;
+  if (!D || !D.records) return;
+  const note = document.getElementById('data-note');
+  if (note && D.is_mock_data) { note.textContent = '⚠️ 当前为模拟数据（is_mock_data=true）。'; }
+  const buckets = new Map();
+  D.records.forEach(function(r){
+    const t = Date.parse(r.submitted_at || '');
+    if (isNaN(t)) return;
+    const d = new Date(t);
+    const monday = new Date(d.getFullYear(), d.getMonth(), d.getDate() - ((d.getDay() + 6) % 7));
+    const k = monday.getTime();
+    if (!buckets.has(k)) buckets.set(k, { complete: 0, partial: 0, missing: 0 });
+    const b = buckets.get(k);
+    const s = r.status;
+    b[s === 'complete' ? 'complete' : s === 'partial' ? 'partial' : 'missing']++;
+  });
+  const keys = Array.from(buckets.keys()).sort(function(a, b){ return a - b; });
+  let max = 1;
+  keys.forEach(function(k){ const b = buckets.get(k); max = Math.max(max, b.complete + b.partial + b.missing); });
+  const el = document.getElementById('trend');
+  if (!el) return;
+  el.innerHTML = keys.map(function(k){
+    const b = buckets.get(k);
+    const tot = b.complete + b.partial + b.missing;
+    const cw = b.complete / tot * 100;
+    const pw = b.partial / tot * 100;
+    const mw = 100 - cw - pw;
+    const label = new Date(k).toISOString().slice(5, 10) + ' 周';
+    return '<div class="trow"><span class="tlabel">' + label + '</span>' +
+      '<span class="tbar" style="max-width:' + Math.round(tot / max * 100) + '%" title="完整 ' + b.complete + ' / 部分 ' + b.partial + ' / 缺失 ' + b.missing + '">' +
+      '<i class="s-complete" style="width:' + cw + '%"></i>' +
+      '<i class="s-partial" style="width:' + pw + '%"></i>' +
+      '<i class="s-missing" style="width:' + mw + '%"></i></span>' +
+      '<span class="tnum">' + tot + '</span></div>';
+  }).join('');
+})();
+</script>
 <script>
 const D = window.DASHBOARD_DATA;
 document.getElementById('gen-at').textContent = D.generated_at || '-';

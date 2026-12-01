@@ -119,3 +119,34 @@ Sheet 数量: 5
 | 6 | 文档+打包 | 对照 CHALLENGE.md 清单逐项核对 |
 
 **最有价值的一次 prompt 修正**：轮次 4 砍掉 CDN。一开始 AI 给的方案默认引 Chart.js，我没多想就接受了；后来想到"评审同学打开本地 HTML 不一定有网"，才改成纯 CSS。这一次改动让仪表盘从"看起来炫"变成"真的能跑"。
+
+
+---
+
+## 轮次 7：从模拟数据切到真实数据（评审反馈驱动）
+
+**评审反馈**：`dashboard/data.js` 中 `is_mock_data=true`、`generated_at=2026-11-01T03:52:19`，与 `data/submissions.csv` 的 85 条真实记录不一致；缺少趋势可视化；AI 迭代记录偏弱。
+
+**Prompt 摘要**：
+> "C6A\data\submissions.csv 里有 85 条真实提交记录。写一个脚本把 CSV 直接转成 dashboard/data.js（is_mock_data=false），字段要和现有 index.html 用的完全对齐（records[].student.name / challenge / submitted_at / status / completeness / missing / level / notes），挑战清单也从 CSV 去重生成。不要改我现有页面的渲染逻辑。"
+
+**AI 产出**：新增 `scripts/import_real_csv.py`
+- 读 `data/submissions.csv`（utf-8-sig + csv.DictReader）；
+- `STATUS_MAP`：已提交/complete → complete，部分/partial → partial，其余 → missing；
+- `parse_missing()` 用 `[、,;；|/]` 拆分缺失项字符串；
+- 输出 `dashboard/data.js`：`{generated_at, is_mock_data:false, source_file, source_rows, records[], challenges[], students[]}`。
+
+**运行证据**：
+```
+python scripts/import_real_csv.py
+OK records=85 students=12 challenges=9 -> dashboard/data.js
+```
+生成的 data.js 中 `is_mock_data: false`、`source_rows: 85`，与 CSV 行数一致。
+
+**我做的第二处修正（关键决策）**：AI 最初想在 HTML 里写 `if (is_mock_data)` 分支来切换演示/真实数据。我否掉了——把"开关"放在数据层，页面永远只读 `data.js`，mock 与真实数据同一结构，换数据只换一个文件、零改页面代码。
+
+**第三处**：评审说"缺趋势"。我要求趋势**只用真实字段**（按 `submitted_at` 聚合成自然周），不接受人工构造曲线；实现为纯 CSS 横向堆叠条形（三色 = complete / partial / missing），不引 CDN，离线可开。
+
+**踩坑 5**：JS 里用 `getDay()` 直接算周一会把周日算到下一周（`getDay()=0`），导致首尾两周数据错位；改成 `(getDay()+6)%7` 后正确。
+
+**自检**：改完后 HTML 长度 16118 字符，脚本块 3 个，括号配平；页面 KPI 由 85 条真实记录重算（complete / partial / missing 三色与 CSV 状态列一致）。
