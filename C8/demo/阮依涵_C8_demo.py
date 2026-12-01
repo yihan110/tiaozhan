@@ -188,13 +188,23 @@ def agent_handle_task(g: Graph, customer_name: str, symptom: str) -> dict:
     trace.log("[Act]   沿 HAS_CONTRACT -> SUBSCRIBES -> DEPLOYS_AT 做图遍历")
     affected_services = []
     affected_sites = []
+    seen_services = set()   # 一个客户可能有多份合约订阅同一业务，按 nid 去重
+    seen_sites = set()      # 同一个站点可能承载多个业务，按 nid 去重（上一版未去重被评审指出）
     for _, kid in g.out(customer.nid, "HAS_CONTRACT"):
         for _, sid in g.out(kid, "SUBSCRIBES"):
             svc = g.nodes[sid]
+            if svc.nid in seen_services:
+                trace.log(f"        合约 {g.nodes[kid].props['name']} 重复包含业务 {svc}，已跳过（去重）")
+                continue
+            seen_services.add(svc.nid)
             affected_services.append(svc)
             trace.log(f"        合约 {g.nodes[kid].props['name']} 包含业务 {svc}")
             for _, csid in g.out(sid, "DEPLOYS_AT"):
                 site = g.nodes[csid]
+                if site.nid in seen_sites:
+                    trace.log(f"          业务部署于 {site}，该站点已记录，不重复计入")
+                    continue
+                seen_sites.add(site.nid)
                 affected_sites.append(site)
                 trace.log(f"          业务部署于 {site} (状态={site.props['status']})")
 
