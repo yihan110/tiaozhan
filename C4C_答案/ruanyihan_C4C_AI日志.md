@@ -94,3 +94,16 @@
 - **规则 → SymPy → DeepSeek 三层递进**：先规则识别题型，能精确算的用 SymPy，算不了的推理交给 LLM。这套模式可复用到任何学科。
 - **LLM 单点抽象**：`llm_solver.py` 一个模块封装 API，切 Qwen/Kimi/DeepSeek 只改一处——这是"跨平台迁移"的工程范式。
 - **领域知识驱动**：新增学科只需加 YAML 领域文件 + 求解函数，无需改主流程（ontology-grounded）。
+
+---
+
+## 2026-12-01 复跑取证（本机真实复现）
+
+- **环境**：Python 3.13.7 + SymPy 1.14.0 + TeX Live 2026（xelatex）；本机原先缺 sympy，本次用默认 PyPI 源补齐。
+- **复跑命令**：`python scripts/pipeline.py test_cases/test1_tangent_epsilon_delta.md <输出目录> --compile --course "高等数学" --student "阮依涵" --title "C4C 作业求解复跑"`
+- **真实结果**：Stage 1 摄入 3 段 → Stage 2 识别 8 题 → Stage 3 自动求解 **8/8（100%）** → Stage 4 生成 LaTeX → Stage 5 xelatex 编译，PDF 生成成功；终端耗时约 9.0 秒（首跑含依赖/编译冷启动约 40.2 秒）。
+- **取证产物**：
+  - 终端运行实拍：`screenshots/C4C_pipeline_终端运行_2026-12-01.png`（8/8 求解、PDF 编译成功、100% 求解率）；
+  - 成品 PDF 首页排版：`screenshots/C4C_PDF排版首页_2026-12-01.png`（11 题多元微积分成品 `output/homework.pdf`，5 页，公式与中文排版正常）；
+  - 复跑日志与测试用例 PDF：`logs/pipeline_rerun_2026-12-01.log`、`logs/pipeline_rerun_test1.pdf`。
+- **口径说明**：终端截图对应 test1 极限域 8 题复跑；PDF 排版图对应仓内 11 题高等数学成品。未对求解结果做美化，编译警告（非致命）如实保留在日志中。

@@ -78,3 +78,11 @@ from sympy import symbols, integrate
 x, y = symbols("x y")
 val = integrate(integrate(x**2 + y, (y, 0, 1)), (x, 0, 1))  # = 5/6
 ```
+
+---
+
+## 六、2026-12-01 本机复跑取证
+
+- 复跑 `test_cases/test1_tangent_epsilon_delta.md`：识别 8 题，自动求解 **8/8（100%）**，xelatex 编译 PDF 成功，终端实拍见 `screenshots/C4C_pipeline_终端运行_2026-12-01.png`。
+- 成品 PDF（11 题高等数学，`output/homework.pdf`，共 5 页）首页排版实拍见 `screenshots/C4C_PDF排版首页_2026-12-01.png`；复跑日志见 `logs/pipeline_rerun_2026-12-01.log`。
+- 环境：Python 3.13.7、SymPy 1.14.0、TeX Live 2026；编译存在非致命警告，已如实保留，未修改产物结果。
