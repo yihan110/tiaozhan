@@ -24,9 +24,13 @@
 在终端里（两种方式任选）：
 
 ```bash
-# 方式 A：直接 clone 你的 GitHub 仓库（国内直连 github.com，一般可用）
-git clone https://github.com/yihan110/c2g-parameter-golf.git
-cd c2g-parameter-golf
+# 方式 A：git 协议直连 clone（本仓库是多挑战合并仓库，C2G 位于 ruanyihan_C2G_parameter_golf/ 子目录）
+git clone https://github.com/yihan110/tiaozhan.git
+cd tiaozhan/ruanyihan_C2G_parameter_golf
+
+# 若只想取 C2G 子目录，用 sparse-checkout 避免拉全仓：
+# git clone --filter=blob:none --sparse https://github.com/yihan110/tiaozhan.git
+# cd tiaozhan && git sparse-checkout set ruanyihan_C2G_parameter_golf
 
 # 方式 B：若 clone 很慢，就在 AI Studio 网页上传 zip（下载你桌面那个文件夹打包后上传）
 ```

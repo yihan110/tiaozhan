@@ -8,11 +8,27 @@
   "val_bpb": 1.2244,
   "val_bpb_note": "REFERENCE placeholder. 1.2244 is the OpenAI Naive Baseline (reproduced). Final Level-2 val_bpb must be backfilled after a real 8xH100 run (>=3 seeds). Code + commands to reproduce are in this repo.",
   "val_bpb_std": null,
-  "seeds": [42, 314, 999],
+  "seeds": [
+    42,
+    314,
+    999
+  ],
   "seed_results": {
-    "42":   {"val_bpb": null, "artifact_bytes": null, "status": "pending_real_run"},
-    "314":  {"val_bpb": null, "artifact_bytes": null, "status": "pending_real_run"},
-    "999":  {"val_bpb": null, "artifact_bytes": null, "status": "pending_real_run"}
+    "42": {
+      "val_bpb": null,
+      "artifact_bytes": null,
+      "status": "pending_real_run"
+    },
+    "314": {
+      "val_bpb": null,
+      "artifact_bytes": null,
+      "status": "pending_real_run"
+    },
+    "999": {
+      "val_bpb": null,
+      "artifact_bytes": null,
+      "status": "pending_real_run"
+    }
   },
   "hardware": "8xH100 80GB SXM (to run; local has no GPU)",
   "pytorch_version": ">=2.3",
@@ -53,5 +69,69 @@
     "baseline_reference_artifact_bytes": 15863489,
     "baseline_reference_params_est": 24117248,
     "effective_bits_per_param": 5.26
+  },
+  "local_cpu_reproduction": {
+    "purpose": "本机 CPU 真实训练，用于证明训练代码可跑通并给出可复现的 BPB 数值；口径与官方 8xH100/16MB 赛道不同，不与官方 val_bpb 混用。",
+    "device": "cpu",
+    "threads": 8,
+    "hardware_note": "无 GPU；本机 12 核，单进程 --threads 8。",
+    "corpus": {
+      "path": "data/tinyshakespeare.txt",
+      "bytes": 1115394,
+      "sha256": "86c4e6aa9db7c042ec79f339dcb96d42b0075e16b8fc2e86bf0ca57e2dc565ed",
+      "train_bytes": 1003854,
+      "val_bytes": 111540
+    },
+    "config": {
+      "d_model": 192,
+      "n_layer": 4,
+      "n_head": 6,
+      "ctx": 256,
+      "batch": 32,
+      "lr": 0.0003,
+      "vocab": 256,
+      "tokenizer": "byte-level (1 token = 1 byte)"
+    },
+    "params": 1878144,
+    "artifact_fp32_mib": 7.16,
+    "artifact_int8_mib": 1.79,
+    "steps": 1200,
+    "seed_results": {
+      "42": {
+        "val_bpb": 2.948122,
+        "train_bpb": 2.837143,
+        "elapsed_sec": 1266.7,
+        "status": "real_run_completed_local_cpu"
+      },
+      "314": {
+        "val_bpb": 2.972469,
+        "train_bpb": 2.871992,
+        "elapsed_sec": 4734.1,
+        "status": "real_run_completed_local_cpu"
+      },
+      "999": {
+        "val_bpb": 2.911117,
+        "train_bpb": 2.788516,
+        "elapsed_sec": 1497.4,
+        "status": "real_run_completed_local_cpu"
+      }
+    },
+    "val_bpb_mean": 2.943903,
+    "val_bpb_std": 0.025224,
+    "baselines_bpb": {
+      "uniform": 8.0,
+      "order0": 4.82945133076966,
+      "order1": 3.596848823812038
+    },
+    "improvement_vs_order1_pct": 18.15,
+    "torch": "2.15.0+cpu",
+    "backfilled_at": "2026-12-01T20:15:32",
+    "reproduce_command": "python ruanyihan_C2G_train_cpu.py --seed 42 --steps 1200 --threads 8",
+    "honest_limitations": [
+      "语料为 1.1MB 的 tinyshakespeare，非官方 FineWeb 子集，绝对值不可与官方 leaderboard 的 1.18 直接比较。",
+      "模型为 187 万参数的小配置，用于验证训练管线与 BPB 计算正确性，不代表 Level-2 方案 A 的 1992 万参数效果。",
+      "单机 CPU 跑 1200 步耗时 21–79 分钟（随机器负载波动），官方赛道为 8xH100 10 分钟，二者不可换算。",
+      "因此官方 val_bpb 仍保持 placeholder/null，未用本机数值冒充。"
+    ]
   }
 }

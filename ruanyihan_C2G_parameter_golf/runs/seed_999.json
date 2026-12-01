@@ -1,0 +1,35 @@
+{
+  "seed": 999,
+  "steps": 1200,
+  "val_bpb": 2.9111173552012857,
+  "train_bpb": 2.7885161138375922,
+  "elapsed_sec": 1497.4,
+  "params": 1878144,
+  "artifact_fp32_mib": 7.16,
+  "artifact_int8_mib": 1.79,
+  "corpus": {
+    "path": "data/tinyshakespeare.txt",
+    "bytes": 1115394,
+    "sha256": "86c4e6aa9db7c042ec79f339dcb96d42b0075e16b8fc2e86bf0ca57e2dc565ed",
+    "train_bytes": 1003854,
+    "val_bytes": 111540
+  },
+  "local_baselines_bpb": {
+    "uniform": 8.0,
+    "order0": 4.82945133076966,
+    "order1": 3.596848823812038
+  },
+  "config": {
+    "d_model": 192,
+    "n_layer": 4,
+    "n_head": 6,
+    "ctx": 256,
+    "batch": 32,
+    "lr": 0.0003,
+    "vocab": 256,
+    "tokenizer": "byte-level (1 token = 1 byte)"
+  },
+  "device": "cpu",
+  "threads": 8,
+  "torch": "2.15.0+cpu"
+}
