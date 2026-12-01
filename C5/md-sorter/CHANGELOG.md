@@ -1,5 +1,17 @@
 # Changelog
 
+## [Unreleased]
+
+### Added
+- `CODE_OF_CONDUCT.md`：采用 Contributor Covenant v2.1 改编版，明确适用范围与处理流程。
+- `SECURITY.md`：支持的版本表、漏洞上报渠道、响应时限与负责任披露约定。
+- `.github/PULL_REQUEST_TEMPLATE.md`：提交前自检清单（测试、文档、变更说明、破坏性变更标注）。
+- `examples/sample_output/`：与 `sample_notes/` 对应的期望输出，便于新贡献者对照验证。
+
+### Changed
+- `README.md` 补充"如何新增分类主题桶"与"如何扩展标签词表"两节，降低二次开发门槛。
+
+
 本项目遵循 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/) 风格。
 
 ## [0.1.0] - 2026-11-01
