@@ -46,3 +46,9 @@ Memory Update : 新经验写入 memory/L2_episodes/，连续 3 次类似 → 抽
 - `logs/`               使用日志（含 ΔR）
 - `docs/architecture.md` 五层架构文档
 - `inbox/`              未整理的原始输入
+
+## 复合任务先过编排器
+
+单技能任务按上面的调用规则直接选；**一句话跨了多个场景**（例："排错完顺便排周计划"）时，
+先跑 `python engine/orchestrator.py --task "<原话>"`，由 `engine/pipelines.json` 的 4 条流水线决定串联顺序，
+再按输出的 step 顺序逐个调用 Skill。编排器只做路由与交接，不代替 Skill 生成内容。

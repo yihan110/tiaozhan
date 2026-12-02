@@ -1,6 +1,7 @@
 ---
 name: debug-workflow
 description: 代码/配置排错工作流
+triggers: [报错, 排错, 调试, 竞赛, ACL, 配置]
 ---
 
 # 代码/配置排错工作流

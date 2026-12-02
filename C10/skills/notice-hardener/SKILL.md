@@ -1,6 +1,7 @@
 ---
 name: notice-hardener
 description: 通知硬气润色器
+triggers: [通知, 检查, 寝室, 通报, 硬气, 社团通知]
 ---
 
 # 通知硬气润色器

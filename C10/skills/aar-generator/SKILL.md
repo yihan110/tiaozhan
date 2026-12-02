@@ -1,6 +1,7 @@
 ---
 name: aar-generator
 description: 复盘生成器（AAR）
+triggers: [复盘, AAR, 周日, 总结, ΔR]
 ---
 
 # 复盘生成器（AAR）

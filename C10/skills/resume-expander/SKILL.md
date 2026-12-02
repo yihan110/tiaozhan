@@ -1,6 +1,7 @@
 ---
 name: resume-expander
 description: 简历客观扩写器
+triggers: [简历, 实践材料, 扩写, 竞选, 自我介绍]
 ---
 
 # 简历客观扩写器

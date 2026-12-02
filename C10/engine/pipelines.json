@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "note": "显式流水线定义：entry 为入口 Skill，steps 为依赖顺序；上游 Output 作为下游 Input。",
+  "pipelines": [
+    {
+      "id": "P1_research_to_review",
+      "entry": "research-scanner",
+      "steps": ["research-scanner", "aar-generator"],
+      "why": "调研类任务必须先扫信息，再沉淀为可复用复盘，避免调研结论散落在聊天记录里"
+    },
+    {
+      "id": "P2_tutor_to_review",
+      "entry": "math-visual-tutor",
+      "steps": ["math-visual-tutor", "aar-generator"],
+      "why": "辅导完必须立刻复盘卡点，否则下次还在同一个知识点上摔"
+    },
+    {
+      "id": "P3_debug_to_plan",
+      "entry": "debug-workflow",
+      "steps": ["debug-workflow", "weekly-planning"],
+      "why": "排错耗时会挤占计划，排错结束要回写周计划重排容量"
+    },
+    {
+      "id": "P4_notice_only",
+      "entry": "notice-hardener",
+      "steps": ["notice-hardener"],
+      "why": "通知类任务闭环短，强行串联复盘属于过度编排"
+    }
+  ]
+}

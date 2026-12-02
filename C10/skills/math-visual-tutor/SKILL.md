@@ -1,6 +1,7 @@
 ---
 name: math-visual-tutor
 description: 高数可视化辅导
+triggers: [高数, 积分, 偏导, 画图, 辅导, 可视化]
 ---
 
 # 高数可视化辅导

@@ -1,0 +1,205 @@
+{
+  "checked_at": "2026-12-02T18:28:23",
+  "root": "C:\\Users\\lucky\\Desktop\\Desktop\\wenjianjia\\挑战\\C10",
+  "total": 31,
+  "pass": 31,
+  "warn": 0,
+  "fail": 0,
+  "skills": [
+    "aar-generator",
+    "debug-workflow",
+    "math-visual-tutor",
+    "notice-hardener",
+    "research-scanner",
+    "resume-expander",
+    "weekly-planning"
+  ],
+  "results": [
+    {
+      "id": "C1",
+      "item": "Layer5 接口",
+      "status": "PASS",
+      "detail": "AGENT.md"
+    },
+    {
+      "id": "C1",
+      "item": "Layer4 工具",
+      "status": "PASS",
+      "detail": "memory/L4_identity/tools.md"
+    },
+    {
+      "id": "C1",
+      "item": "Layer3 循环",
+      "status": "PASS",
+      "detail": "engine/loop.py"
+    },
+    {
+      "id": "C1",
+      "item": "Layer2 技能",
+      "status": "PASS",
+      "detail": "skills"
+    },
+    {
+      "id": "C1",
+      "item": "Layer1 记忆",
+      "status": "PASS",
+      "detail": "memory/L1_raw"
+    },
+    {
+      "id": "C1",
+      "item": "架构文档",
+      "status": "PASS",
+      "detail": "docs/architecture.md"
+    },
+    {
+      "id": "C1",
+      "item": "执行引擎入口",
+      "status": "PASS",
+      "detail": "engine/__main__.py"
+    },
+    {
+      "id": "C1",
+      "item": "校验工具",
+      "status": "PASS",
+      "detail": "tools/arch_check.py"
+    },
+    {
+      "id": "C2",
+      "item": "skill:aar-generator",
+      "status": "PASS",
+      "detail": "契约完整，triggers=['复盘', 'AAR', '周日', '总结', 'ΔR']"
+    },
+    {
+      "id": "C2",
+      "item": "skill:debug-workflow",
+      "status": "PASS",
+      "detail": "契约完整，triggers=['报错', '排错', '调试', '竞赛', 'ACL', '配置']"
+    },
+    {
+      "id": "C2",
+      "item": "skill:math-visual-tutor",
+      "status": "PASS",
+      "detail": "契约完整，triggers=['高数', '积分', '偏导', '画图', '辅导', '可视化']"
+    },
+    {
+      "id": "C2",
+      "item": "skill:notice-hardener",
+      "status": "PASS",
+      "detail": "契约完整，triggers=['通知', '检查', '寝室', '通报', '硬气', '社团通知']"
+    },
+    {
+      "id": "C2",
+      "item": "skill:research-scanner",
+      "status": "PASS",
+      "detail": "契约完整，triggers=['调研', '三下乡', '竞品', '对接', '访谈']"
+    },
+    {
+      "id": "C2",
+      "item": "skill:resume-expander",
+      "status": "PASS",
+      "detail": "契约完整，triggers=['简历', '实践材料', '扩写', '竞选', '自我介绍']"
+    },
+    {
+      "id": "C2",
+      "item": "skill:weekly-planning",
+      "status": "PASS",
+      "detail": "契约完整，triggers=['周计划', '排期', '备考', '安排', '时间表']"
+    },
+    {
+      "id": "C3",
+      "item": "L3 索引覆盖",
+      "status": "PASS",
+      "detail": "7 个 Skill 全部入索引（7 行）"
+    },
+    {
+      "id": "C4",
+      "item": "L1:2026-09-15_华为ICT备赛笔记.md",
+      "status": "PASS",
+      "detail": "id=L1-20260915-ict"
+    },
+    {
+      "id": "C4",
+      "item": "L1:2026-10-08_四级出分情绪.md",
+      "status": "PASS",
+      "detail": "id=L1-20261008-cet4"
+    },
+    {
+      "id": "C4",
+      "item": "L1:2026-10-20_三下乡三坟村对接.md",
+      "status": "PASS",
+      "detail": "id=L1-20261020-sanxia"
+    },
+    {
+      "id": "C4",
+      "item": "L2:2026-09-20_华为ICT省赛复盘.md",
+      "status": "PASS",
+      "detail": "l1_linked -> ['L1-20260915-ict']"
+    },
+    {
+      "id": "C4",
+      "item": "L2:2026-10-10_四级失利复盘.md",
+      "status": "PASS",
+      "detail": "l1_linked -> ['L1-20261008-cet4']"
+    },
+    {
+      "id": "C4",
+      "item": "L2:2026-10-25_寝室卫生通知润色.md",
+      "status": "PASS",
+      "detail": "declared_gap -> 无 L1（已声明缺口）"
+    },
+    {
+      "id": "C4",
+      "item": "L2:2026-10-28_高数二重积分可视化教学.md",
+      "status": "PASS",
+      "detail": "declared_gap -> 无 L1（已声明缺口）"
+    },
+    {
+      "id": "C5",
+      "item": "日志:aar-generator",
+      "status": "PASS",
+      "detail": "有调用证据"
+    },
+    {
+      "id": "C5",
+      "item": "日志:debug-workflow",
+      "status": "PASS",
+      "detail": "有调用证据"
+    },
+    {
+      "id": "C5",
+      "item": "日志:math-visual-tutor",
+      "status": "PASS",
+      "detail": "有调用证据"
+    },
+    {
+      "id": "C5",
+      "item": "日志:notice-hardener",
+      "status": "PASS",
+      "detail": "有调用证据"
+    },
+    {
+      "id": "C5",
+      "item": "日志:research-scanner",
+      "status": "PASS",
+      "detail": "有调用证据"
+    },
+    {
+      "id": "C5",
+      "item": "日志:resume-expander",
+      "status": "PASS",
+      "detail": "有调用证据"
+    },
+    {
+      "id": "C5",
+      "item": "日志:weekly-planning",
+      "status": "PASS",
+      "detail": "有调用证据"
+    },
+    {
+      "id": "C5",
+      "item": "覆盖率",
+      "status": "PASS",
+      "detail": "7/7 个 Skill 有真实调用证据"
+    }
+  ]
+}

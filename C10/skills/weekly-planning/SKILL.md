@@ -1,6 +1,7 @@
 ---
 name: weekly-planning
 description: 周计划分解器
+triggers: [周计划, 排期, 备考, 安排, 时间表]
 ---
 
 # 周计划分解器

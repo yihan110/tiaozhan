@@ -1,6 +1,7 @@
 ---
 name: research-scanner
 description: 调研扫描器
+triggers: [调研, 三下乡, 竞品, 对接, 访谈]
 ---
 
 # 调研扫描器
