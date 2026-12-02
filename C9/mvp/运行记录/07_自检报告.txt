@@ -1,0 +1,25 @@
+# StudyLoop 自检报告（selfcheck.py 实跑）
+# 运行时间：2026-12-02 20:20:44
+# 解释器：C:\Users\lucky\AppData\Local\Programs\cogseed\resources\runtime\python\win32-x64\python\python.exe
+================================================================
+
+[PASS] A1   五命令闭环 exit code 全 0
+        实测：exit codes=[0, 0, 0, 0, 0, 0, 0]
+[PASS] A2   已复习卡不再出现在当日 due
+        实测：12-02 的 due 含卡1=False 含卡2=True
+[PASS] A3   跨日到期正确（12-03 出现卡1）
+        实测：STDOUT 片段：=== 今日待复习（2026-12-03）=== / 共 3 张到期（其中逾期 2 张）： / 
+[PASS] A4   逾期卡带逾期标记
+        实测：含'逾期'=True
+[PASS] A5   连续 again 后 ease 不低于 1.3
+        实测：ease=1.30
+[PASS] A6   间隔严格递增且封顶 365
+        实测：ivls=[1, 3, 8, 20, 50, 125, 312, 365, 365, 365] MAX_INTERVAL=365
+[PASS] A7   history 条数 == 复习次数
+        实测：history=6 reps=6
+[PASS] A8   仅用标准库（无第三方依赖）
+        实测：imports=['argparse', 'datetime', 'json', 'os', 'sys'] 非标准库=无
+[PASS] A9   卡片数与复习留痕完整
+        实测：cards=3 卡1 history=1 条
+
+汇总：9/9 PASS

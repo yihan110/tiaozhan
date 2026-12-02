@@ -9,6 +9,7 @@ StudyLoop —— 大学生错题 / 知识点间隔重复复习命令行工具（
   用简化版 SM-2 间隔重复算法，每天只推送到期的卡片，复习完即走。
 
 零第三方依赖，仅用 Python 标准库。数据存为同目录下 data/cards.json。
+间隔上限 MAX_INTERVAL=365 天（v1.1 依据实测加的上限，见常量注释）。
 
 用法（在 mvp 目录下）：
   python 阮依涵_C9_mvp.py add --front "二重积分交换积分次序的条件" --back "积分区域可拆成 X/Y 型..." --tag 高数
@@ -32,6 +33,10 @@ DATA_FILE = os.path.join(DATA_DIR, "cards.json")
 
 # 评分等级 -> (含义, 间隔天数系数/规则, 易度系数调整)
 GRADES = ["again", "hard", "good", "easy"]
+
+# 间隔上限（天）：v1.0 实测发现无上限时间隔会飙到 1000+ 天，等于"再也不复习"，
+# 对本项目的使用场景（一学期内备考）没有意义，故封顶一年。
+MAX_INTERVAL = 365
 
 
 def load_db():
@@ -70,7 +75,7 @@ def schedule(card, grade, today):
 
     if grade == "again":
         rep = 0
-        ivl = 0                         # 明天再战
+        ivl = 1                         # 明天再战（记 1 天，与"下次到期日=明天"一致）
         ef = max(1.3, ef - 0.2)
         due = today + timedelta(days=1)
     elif grade == "hard":
@@ -90,6 +95,11 @@ def schedule(card, grade, today):
             ivl = 3
         else:
             ivl = round(ivl * ef)
+        due = today + timedelta(days=ivl)
+
+    # 统一封顶：任何分支算出的间隔都不超过 MAX_INTERVAL
+    if ivl > MAX_INTERVAL:
+        ivl = MAX_INTERVAL
         due = today + timedelta(days=ivl)
 
     card["reps"] = rep
