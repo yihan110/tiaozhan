@@ -1,0 +1,97 @@
+{
+  "fixture": "C:\\Users\\lucky\\.cogseed\\userWorkSpace\\c4b-c6a-文档产物ai-日志复盘红线项齐全\\_gh\\tiaozhan\\C4A_答案\\RuanYihan_C4A_skill-evaluator.skill\\tests\\fixtures\\群文件",
+  "assertions": [
+    {
+      "name": "重复性：30 个交付物判定单元两遍完全一致",
+      "pass": true,
+      "detail": "30/30"
+    },
+    {
+      "name": "重复性：6 位作者综合分两遍零漂移",
+      "pass": true,
+      "detail": "max|Δ|=0.0"
+    },
+    {
+      "name": "准确性：交付物判定准确率 = 100%（30 单元）",
+      "pass": true,
+      "detail": "acc=1.0 FP=0 FN=0"
+    },
+    {
+      "name": "P1 文件名加后缀：判定不变",
+      "pass": true,
+      "detail": "30/30 一致"
+    },
+    {
+      "name": "P2 加入无关文件：判定不变且被归入 non_c4",
+      "pass": true,
+      "detail": "一致=True non_c4=['README.md', 'push_docs.py', 'push_update.py', 'render_demo.py', 'upload_c4.py', '无关说明.md', '群公告.md']"
+    },
+    {
+      "name": "P3 删除教学说明：对应单元翻转为「无」",
+      "pass": true,
+      "detail": "删除 5 个文件；翻转 5 个；未翻转 []"
+    },
+    {
+      "name": "P3 删除教学说明：作者总分不上升",
+      "pass": true,
+      "detail": "{'ChenYu': 8.0, 'SunQi': 0.0, 'TomZhang': 8.0, 'WangXia': 8.0, 'ZhaoLei': 8.0, '阮依涵': 8.0}"
+    }
+  ],
+  "repeat": {
+    "cell_total": 30,
+    "cell_agree": 30,
+    "author_total": 6,
+    "max_abs_total_drift": 0.0
+  },
+  "accuracy": {
+    "units": 30,
+    "TP": 22,
+    "FP": 0,
+    "FN": 0,
+    "TN": 8,
+    "precision": 1.0,
+    "recall": 1.0,
+    "accuracy": 1.0,
+    "errors": []
+  },
+  "perturb": {
+    "p1_same": true,
+    "p2_same": true,
+    "p3_flipped": [
+      "ChenYu/teaching_doc",
+      "TomZhang/teaching_doc",
+      "WangXia/teaching_doc",
+      "ZhaoLei/teaching_doc",
+      "阮依涵/teaching_doc"
+    ],
+    "p3_stayed": [],
+    "p3_total_drop": {
+      "ChenYu": 8.0,
+      "SunQi": 0.0,
+      "TomZhang": 8.0,
+      "WangXia": 8.0,
+      "ZhaoLei": 8.0,
+      "阮依涵": 8.0
+    },
+    "p3_removed": [
+      "ChenYu_C4_教学说明.md",
+      "WangXia_C4_教学说明.md",
+      "ZhaoLei_C4_教学说明.md",
+      "阮依涵_C4_教学说明.md",
+      "_C4_教学说明.md"
+    ]
+  },
+  "ranking": [
+    "TomZhang",
+    "WangXia",
+    "阮依涵",
+    "ZhaoLei",
+    "ChenYu",
+    "SunQi"
+  ],
+  "summary": {
+    "assertions": 7,
+    "passed": 7,
+    "all_pass": true
+  }
+}

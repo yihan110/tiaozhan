@@ -38,6 +38,11 @@ required_deliverables:
         - "import "      # Python imports
         - "---\nname:"   # YAML frontmatter
       preferred_extensions: [".skill", ".py", ".md", ".zip"]
+      # v1.1 载体约束：可执行内容必须来自可执行载体，说明文档里的代码片段不能代偿
+      fallback_extensions: [".skill", ".py", ".zip"]
+      # 载体白名单（v1.2）：可执行内容只认可执行载体，文件名含 skill 但实为说明文档(.md)不算
+      carrier_extensions: [".py", ".skill", ".zip"]
+      min_content_signals: 2
 
   demo:
     label_cn: "Demo（视频/截图）"

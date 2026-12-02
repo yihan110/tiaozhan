@@ -130,3 +130,11 @@ Excel（按作者一行，含状态与评级，可排序）+ HTML（自包含仪
 - 想调整评审维度/信号：改 `references/c4_rubric.yaml`（代码自动读取，无需改代码）。
 - 想接入 LLM 深度评审：继承 `quality.LLMReviewer` 实现 `review()`，传入 `run_evaluation(llm_reviewer=...)`。
 - 想改排名权重：`run_evaluation(weights={"completeness":0.4,"quality":0.6})`。
+
+## 可靠性基准
+
+技能自带确定性基准 `scripts/bench_reliability.py`（无随机数，退出码即结论）：
+实测重复性 30/30 单元一致、总分零漂移；准确性 acc=1.0（TP=22 FP=0 FN=0 TN=8）；
+稳健性 P1 30/30 不变、P2 通过、P3 删除必需交付物 5/5 翻转且总分下降。
+完整数字、两个真实缺陷的修复记录与复跑命令见 `README.md` 的「可靠性基准」章节
+与 `tests/bench_reliability.json`。
